@@ -1,0 +1,12 @@
+# 依赖包文件夹
+node_modules/
+vendor/
+
+# 系统或编辑器自动生成的文件
+.DS_Store
+Thumbs.db
+*.log
+
+# 敏感信息文件
+.env
+.env.local
