@@ -1,157 +1,94 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Globe } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
-// Smooth scroll function with offset for fixed navbar
-const scrollToSection = (sectionId: string) => {
-  const element = document.getElementById(sectionId);
-  if (element) {
-    const navbarHeight = 80; // Approximate navbar height
-    const elementPosition = element.offsetTop - navbarHeight;
-    window.scrollTo({
-      top: elementPosition,
-      behavior: 'smooth'
-    });
-  }
-};
+const navigation = [
+  { label: 'Platform', href: '#platform' },
+  { label: 'Workflow', href: '#workflow' },
+  { label: 'Principles', href: '#principles' },
+  { label: 'MVP status', href: '#mvp-status' },
+];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
+
   return (
-    <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-border/50 z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link to="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
-                <Globe className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold text-foreground">MPANGO</span>
-            </Link>
-          </div>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
+        <a href="#home" className="group flex items-center gap-3" aria-label="MPANGO home">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-lg font-black text-white shadow-brand transition-transform group-hover:-rotate-3">
+            M
+          </span>
+          <span className="leading-none">
+            <span className="block text-lg font-extrabold tracking-tight text-slate-950">MPANGO</span>
+            <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Wholesale, connected</span>
+          </span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              <button 
-                onClick={() => scrollToSection('home')} 
-                className="text-foreground hover:text-primary transition-colors"
-              >
-                Home
-              </button>
-              <button 
-                onClick={() => scrollToSection('solutions')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                Solutions
-              </button>
-              <button 
-                onClick={() => scrollToSection('features')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                Features
-              </button>
-              <button 
-                onClick={() => scrollToSection('testimonials')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                Success Stories
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                Contact
-              </button>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" size="sm">
-              Sign In
-            </Button>
-            <Button size="sm" className="gradient-primary text-white border-0 hover:opacity-90">
-              Get Started
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsOpen(!isOpen)}
+        <div className="hidden items-center gap-8 lg:flex">
+          {navigation.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-semibold text-slate-600 transition-colors hover:text-slate-950"
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
+              {item.label}
+            </a>
+          ))}
         </div>
-      </div>
 
-      {/* Mobile Navigation */}
+        <div className="hidden lg:block">
+          <Button asChild className="rounded-full px-5 shadow-sm">
+            <a href="#mvp-status">
+              Explore the MVP
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 lg:hidden"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
+
       {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white/90 backdrop-blur-md border-b">
-            <button
-              onClick={() => {
-                scrollToSection('home');
-                setIsOpen(false);
-              }}
-              className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary w-full text-left"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => {
-                scrollToSection('solutions');
-                setIsOpen(false);
-              }}
-              className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary w-full text-left"
-            >
-              Solutions
-            </button>
-            <button
-              onClick={() => {
-                scrollToSection('features');
-                setIsOpen(false);
-              }}
-              className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary w-full text-left"
-            >
-              Features
-            </button>
-            <button
-              onClick={() => {
-                scrollToSection('testimonials');
-                setIsOpen(false);
-              }}
-              className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary w-full text-left"
-            >
-              Success Stories
-            </button>
-            <button
-              onClick={() => {
-                scrollToSection('contact');
-                setIsOpen(false);
-              }}
-              className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary w-full text-left"
-            >
-              Contact
-            </button>
-            <div className="px-3 py-2 space-y-2">
-              <Button variant="ghost" size="sm" className="w-full">
-                Sign In
-              </Button>
-              <Button size="sm" className="w-full gradient-primary text-white border-0">
-                Get Started
-              </Button>
-            </div>
+        <div id="mobile-navigation" className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 shadow-xl lg:hidden">
+          <div className="mx-auto grid max-w-7xl gap-1">
+            {navigation.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950"
+              >
+                {item.label}
+              </a>
+            ))}
+            <Button asChild className="mt-3 rounded-full">
+              <a href="#mvp-status" onClick={() => setIsOpen(false)}>
+                Explore the MVP
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </Button>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };

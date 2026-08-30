@@ -1,23 +1,26 @@
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
-import { FeaturesSection } from '@/components/FeaturesSection';
-import { ProblemsAndSolutionsSection } from '@/components/ProblemsAndSolutionsSection';
-import { TestimonialsSection } from '@/components/TestimonialsSection';
-import { ContactSection } from '@/components/ContactSection';
+import { CapabilityStrip } from '@/components/CapabilityStrip';
+import { PlatformSection } from '@/components/PlatformSection';
+import { WorkflowSection } from '@/components/WorkflowSection';
+import { PrinciplesSection } from '@/components/PrinciplesSection';
+import { LaunchSection } from '@/components/LaunchSection';
 import { Footer } from '@/components/Footer';
 
-const Index = () => {
-  return (
-    <>
-      <Navbar />
+const Index = () => (
+  <>
+    <a href="#main-content" className="skip-link">Skip to content</a>
+    <Navbar />
+    <main id="main-content">
       <HeroSection />
-      <ProblemsAndSolutionsSection />
-      <FeaturesSection />
-      <TestimonialsSection />
-      <ContactSection />
-      <Footer />
-    </>
-  );
-};
+      <CapabilityStrip />
+      <PlatformSection />
+      <WorkflowSection />
+      <PrinciplesSection />
+      <LaunchSection />
+    </main>
+    <Footer />
+  </>
+);
 
 export default Index;

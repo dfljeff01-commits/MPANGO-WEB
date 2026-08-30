@@ -1,58 +1,58 @@
-# Project Build Guide
+# MPANGO website
 
-## Tech Stack
+Professional MVP website for MPANGO, a connected operating workspace being developed for East Africa's wholesale networks.
 
-This project is built using the following technologies:
+## Product status
+
+The site intentionally presents MPANGO as an MVP in active development. Until launch details are confirmed, do not add fabricated customer names, performance figures, contact details, integrations or market coverage claims.
+
+## Technology
 
 - Vite
-- TypeScript
-- React
-- shadcn-ui
+- React and TypeScript
 - Tailwind CSS
+- shadcn/ui primitives
+- Lucide icons
 
-## Prerequisites
-
-Make sure your system has Node.js and npm installed.
-
-We recommend using nvm to install Node.js: [nvm Installation Guide](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-## Install Dependencies
+## Local development
 
 ```sh
 npm install
-```
-
-## Development Server
-
-Start the development server with hot reload and instant preview:
-
-```sh
 npm run dev
 ```
 
-## Build Project
+The development server runs at `http://localhost:8080` by default.
 
-Build for production:
+## Quality checks
 
 ```sh
+npm run lint
+npm run typecheck
 npm run build
+npm audit --omit=dev
 ```
 
-## Preview Build
+The production build is written to `dist/`.
 
-Preview the built project:
+## Page structure
 
-```sh
-npm run preview
-```
+- Hero and illustrative product workspace
+- Platform capability overview
+- Four-step wholesale workflow
+- Product principles and MVP boundary
+- Current MVP status
 
-## Project Structure
+All primary calls to action navigate to real sections on the page. There is no simulated contact submission or placeholder login flow.
 
-```
-src/
-├── components/     # UI Components
-├── pages/         # Page Components
-├── hooks/         # Custom Hooks
-├── lib/           # Utility Library
-└── main.tsx       # Application Entry Point
-```
+## Content and assets
+
+Public deployment assets live in `public/`. Older draft images and the previous combined code snapshot are retained in `design-assets/` for reference, but they are not copied into the production build.
+
+## Deployment
+
+Deploy the contents of `dist/` behind HTTPS. Configure the hosting layer to:
+
+- redirect HTTP and `www` traffic to `https://mpango.xyz/`;
+- serve hashed assets with long-lived immutable caching;
+- serve `index.html` without long-lived caching;
+- add standard security headers such as HSTS, CSP, `X-Content-Type-Options`, and `Referrer-Policy`.
