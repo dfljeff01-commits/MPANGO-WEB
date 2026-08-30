@@ -5,13 +5,13 @@ const steps = [
     icon: Store,
     number: '01',
     title: 'Prepare the order',
-    description: 'A retailer selects what is needed from a clear, structured catalogue.',
+    description: 'A retailer or business buyer prepares a clear request from the available catalogue.',
   },
   {
     icon: ShoppingCart,
     number: '02',
     title: 'Review and confirm',
-    description: 'The wholesaler checks availability, terms and the complete order record.',
+    description: 'The wholesaler reviews availability, agreed terms and the complete order record.',
   },
   {
     icon: PackageCheck,
@@ -34,7 +34,7 @@ export const WorkflowSection = () => (
         <p className="section-kicker">How it works</p>
         <h2 className="section-title mt-5">A clearer path through every order.</h2>
         <p className="mt-6 text-lg leading-8 text-slate-600">
-          MPANGO is designed to reduce hand-offs, missing context and repeated follow-up by keeping each stage connected.
+          Each role sees the same core record while keeping a clear next action at every stage.
         </p>
       </div>
 
@@ -55,7 +55,7 @@ export const WorkflowSection = () => (
       </div>
 
       <div className="mt-10 flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm font-semibold text-slate-600">
-        {['Less duplicated work', 'Clearer ownership', 'More reliable records'].map((benefit) => (
+        {['Fewer repeated follow-ups', 'Clearer next actions', 'More reliable records'].map((benefit) => (
           <span key={benefit} className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             {benefit}

@@ -38,8 +38,9 @@ The production build is written to `dist/`.
 
 - Hero and illustrative product workspace
 - Platform capability overview
+- Role-specific value for wholesalers, retailers and operations teams
 - Four-step wholesale workflow
-- Product principles and MVP boundary
+- Product FAQ and explicit MVP boundaries
 - Current MVP status
 
 All primary calls to action navigate to real sections on the page. There is no simulated contact submission or placeholder login flow.

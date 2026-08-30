@@ -10,26 +10,26 @@ const capabilities = [
   {
     icon: ShoppingBasket,
     number: '01',
-    title: 'Centralised ordering',
-    description: 'Bring catalogue selection, order capture and status updates into one consistent workflow.',
+    title: 'Capture every order',
+    description: 'Keep the request, customer and selected products together from the first step.',
   },
   {
     icon: CreditCard,
     number: '02',
-    title: 'Payment coordination',
-    description: 'Record payment terms and confirmation states alongside the order they belong to.',
+    title: 'Keep payment context clear',
+    description: 'Record agreed terms and confirmation status alongside the order they belong to.',
   },
   {
     icon: PackageCheck,
     number: '03',
-    title: 'Fulfilment visibility',
-    description: 'Give teams a shared view as orders move through preparation, dispatch and delivery.',
+    title: 'Share fulfilment progress',
+    description: 'Make preparation, dispatch and delivery status easier for every role to follow.',
   },
   {
     icon: BarChart3,
     number: '04',
-    title: 'Operational insight',
-    description: 'Turn structured activity into a clearer view of demand, customers and day-to-day performance.',
+    title: 'Learn from activity',
+    description: 'Build a more useful record of demand, customer activity and day-to-day operations.',
   },
 ];
 
@@ -39,15 +39,15 @@ export const PlatformSection = () => (
       <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="section-kicker">The platform</p>
-          <h2 className="section-title mt-5">A connected workflow, not another disconnected tool.</h2>
+          <h2 className="section-title mt-5">The order is only the start. The gaps around it create the friction.</h2>
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-            Wholesale operations often live across calls, messages, spreadsheets and memory. MPANGO brings the essential steps into a structured workspace that is easier to follow and easier to improve.
+            Calls, chats and spreadsheets help work move quickly—until details become separated. MPANGO keeps the core order record together so people spend less time rebuilding context.
           </p>
 
           <div className="mt-9 rounded-2xl border border-orange-200 bg-orange-50 p-5">
-            <p className="text-sm font-bold text-orange-900">Designed with an honest MVP boundary</p>
+            <p className="text-sm font-bold text-orange-900">The intended experience</p>
             <p className="mt-2 text-sm leading-6 text-orange-800/80">
-              Final integrations and country-specific workflows will be validated during rollout rather than presented as finished today.
+              Less chasing for updates, fewer missing details and more confidence about what needs to happen next.
             </p>
           </div>
         </div>

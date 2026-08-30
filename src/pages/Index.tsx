@@ -2,8 +2,9 @@ import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
 import { CapabilityStrip } from '@/components/CapabilityStrip';
 import { PlatformSection } from '@/components/PlatformSection';
+import { AudienceSection } from '@/components/AudienceSection';
 import { WorkflowSection } from '@/components/WorkflowSection';
-import { PrinciplesSection } from '@/components/PrinciplesSection';
+import { FaqSection } from '@/components/FaqSection';
 import { LaunchSection } from '@/components/LaunchSection';
 import { Footer } from '@/components/Footer';
 
@@ -15,8 +16,9 @@ const Index = () => (
       <HeroSection />
       <CapabilityStrip />
       <PlatformSection />
+      <AudienceSection />
       <WorkflowSection />
-      <PrinciplesSection />
+      <FaqSection />
       <LaunchSection />
     </main>
     <Footer />

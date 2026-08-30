@@ -13,7 +13,7 @@ export const CapabilityStrip = () => (
   <section className="border-b border-slate-200 bg-white" aria-label="MPANGO capability areas">
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
-        One foundation for the workflows that matter
+        The essential workflow, kept together
       </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {capabilities.map((capability) => (

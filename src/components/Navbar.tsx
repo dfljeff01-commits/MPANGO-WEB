@@ -4,8 +4,9 @@ import { Button } from '@/components/ui/button';
 
 const navigation = [
   { label: 'Platform', href: '#platform' },
+  { label: "Who it's for", href: '#audience' },
   { label: 'Workflow', href: '#workflow' },
-  { label: 'Principles', href: '#principles' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'MVP status', href: '#mvp-status' },
 ];
 
@@ -48,8 +49,8 @@ export const Navbar = () => {
 
         <div className="hidden lg:block">
           <Button asChild className="rounded-full px-5 shadow-sm">
-            <a href="#mvp-status">
-              Explore the MVP
+            <a href="#workflow">
+              See how it works
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </Button>
@@ -81,8 +82,8 @@ export const Navbar = () => {
               </a>
             ))}
             <Button asChild className="mt-3 rounded-full">
-              <a href="#mvp-status" onClick={() => setIsOpen(false)}>
-                Explore the MVP
+              <a href="#workflow" onClick={() => setIsOpen(false)}>
+                See how it works
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </Button>

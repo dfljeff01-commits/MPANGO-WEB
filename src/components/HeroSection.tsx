@@ -40,33 +40,33 @@ export const HeroSection = () => {
         <div className="max-w-3xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-200 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_16px_rgba(251,146,60,0.9)]" />
-            MVP in active development
+            Built for East African wholesale operations
           </div>
 
           <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-7xl">
-            Run wholesale trade with more clarity.
-            <span className="mt-2 block text-gradient">From first order to fulfilment.</span>
+            Know what&apos;s happening with every order.
+            <span className="mt-2 block text-gradient">Keep trade moving from request to delivery.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-            MPANGO is being built as one practical workspace for ordering, payment coordination,
-            fulfilment visibility and commercial insight across East Africa&apos;s wholesale networks.
+            MPANGO is being built as a shared workspace for wholesalers, retailers and operations teams
+            to coordinate orders, payment status and fulfilment without losing context across calls, chats and spreadsheets.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-[52px] rounded-full px-7 text-base font-bold shadow-brand">
-              <a href="#platform">
-                Explore the MVP
+              <a href="#workflow">
+                See how MPANGO works
                 <ArrowRight className="h-5 w-5" />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-[52px] rounded-full border-white/20 bg-white/5 px-7 text-base font-bold text-white hover:bg-white/10 hover:text-white">
-              <a href="#workflow">See the workflow</a>
+              <a href="#audience">Who it&apos;s for</a>
             </Button>
           </div>
 
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
-            {['East Africa-first', 'Mobile-ready', 'Built around daily operations'].map((item) => (
+            {['Fewer missed details', 'Clearer ownership', 'One shared order record'].map((item) => (
               <span key={item} className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-orange-400" />
                 {item}
@@ -82,7 +82,7 @@ export const HeroSection = () => {
               <div className="flex items-start justify-between gap-5 border-b border-slate-200 pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Illustrative workspace</p>
-                  <h2 className="mt-2 text-xl font-extrabold tracking-tight">Today&apos;s order flow</h2>
+                  <h2 className="mt-2 text-xl font-extrabold tracking-tight">One order, shared context</h2>
                 </div>
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-white">
                   <BarChart3 className="h-5 w-5" />
@@ -110,7 +110,7 @@ export const HeroSection = () => {
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-orange-300">One shared view</p>
-                    <p className="mt-2 text-sm leading-6 text-slate-300">Keep teams aligned as an order moves from request to delivery.</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-300">Give every role the context needed to move the order forward.</p>
                   </div>
                   <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary sm:flex">
                     <ArrowRight className="h-5 w-5" />

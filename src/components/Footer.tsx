@@ -2,8 +2,9 @@ import { ArrowUpRight } from 'lucide-react';
 
 const footerLinks = [
   { label: 'Platform', href: '#platform' },
+  { label: "Who it's for", href: '#audience' },
   { label: 'Workflow', href: '#workflow' },
-  { label: 'Principles', href: '#principles' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'MVP status', href: '#mvp-status' },
 ];
 
@@ -20,7 +21,7 @@ export const Footer = () => {
               <span className="text-lg font-extrabold tracking-tight">MPANGO</span>
             </a>
             <p className="mt-5 leading-7 text-slate-400">
-              Building a clearer operating layer for East Africa&apos;s wholesale trade.
+              Helping wholesale teams keep every order clearer from request to delivery.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-orange-300">
               <span className="h-2 w-2 rounded-full bg-orange-400" />
