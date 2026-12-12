@@ -1,90 +1,177 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, ArrowDown, CheckCircle2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUp, ClipboardCheck, ContactRound, History, PackageOpen, Truck, UserPlus } from 'lucide-react';
+import { BalanceReceipt, CashSheet, StockShelf } from './TradeExamples';
 import './story.css';
 
-const scenes = [
-  ['Unpaid bills', 'Did Hilltop pay the last bill?', 'Match the payment to the sale before extending more credit.', 'Order #0142', 'Invoice|KES 12,000', 'Received|KES 8,000', 'Still due|KES 4,000'],
-  ['Lost orders', 'What if an order never reaches the office?', 'Record the request under the shop’s name. Ask the warehouse to check the order number before releasing goods.', 'Hilltop Stores', 'New request|8 cartons', 'Order recorded|#0143', 'Check at dispatch|#0143'],
-  ['Staff changes', 'Your rep leaves. Who knows the customer?', 'Open the shop’s record with the next rep. Review the last sale and agree who will follow up.', 'Account handover', 'Customer|Hilltop Stores', 'Last sale|#0142', 'Follow up on|KES 4,000'],
-  ['Stock promises', 'Can you promise all eight cartons?', 'Check what is available before confirming the quantity with the shop.', 'Cooking oil', 'In stock|14 cartons', 'Requested|8 cartons', 'Left if filled|6 cartons'],
-  ['Packing errors', 'Six bottles or six cartons?', 'Confirm the unit with the buyer. Show the pack size to the person preparing the order.', 'Packing check', 'Buyer confirms|6 cartons', 'Per carton|12 bottles', 'Pack in total|72 bottles'],
-  ['Split packs', 'How much is left after opening a carton?', 'Count the sealed cartons and the loose bottles separately so the opened carton is only counted once.', 'Cooking oil · 12 per carton', 'Opening stock|10 cartons', 'Sold|2 cartons + 5 bottles', 'Remaining|7 cartons + 7 bottles'],
-  ['Cash collection', 'Which shop paid the driver?', 'Match each collection to its order. Check the total against the cash handed in at closing.', 'Cash reconciliation', 'Hilltop Stores|KES 8,000', 'Market Road|KES 3,500', 'Expected cash|KES 11,500'],
-  ['Repeat sales', 'A shop calls for “the usual”. What was it?', 'Check the previous order with the buyer before packing. Confirm any change in quantity.', 'Hilltop Stores', 'Last purchase|6 cartons', 'Extra requested|2 cartons', 'Confirm today|8 cartons'],
-  ['New customers', 'A new shop asks for credit. Where do you start?', 'Check its order history and agree payment terms before sending goods. Here the buyer agrees to pay on delivery.', 'First order', 'Previous sales|None', 'Order value|KES 5,000', 'Agreed terms|Pay on delivery'],
-  ['Restocking', 'Which product should you buy first?', 'Compare recent sales with stock on hand. At the same sales pace, the oil will run out first.', 'Stock cover · weekly sales', 'Oil · 8 sold|4 left', 'Rice · 6 sold|12 left', 'Reorder first|Cooking oil'],
+const stops = [
+  ['balance', 'Unpaid bills'],
+  ['handover', 'Staff changes'],
+  ['repeat', 'Repeat orders'],
+  ['lost', 'Missing orders'],
+  ['warehouse', 'Stock on hand'],
+  ['units', 'Packing errors'],
+  ['split', 'Split packs'],
+  ['closing', 'Cash collection'],
+  ['terms', 'New customers'],
+  ['restock', 'Restocking'],
 ] as const;
 
-export function StoryTour() {
-  const track = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+const chapters = [
+  { start: 0, title: 'Taking orders', mobile: 'Orders' },
+  { start: 4, title: 'In the warehouse', mobile: 'Stock' },
+  { start: 7, title: 'Closing the day', mobile: 'Closing' },
+];
 
+function TourNav() {
+  const [current, setCurrent] = useState(0);
   useEffect(() => {
-    const slides = Array.from(track.current!.children);
+    const sections = stops.map(([id]) => document.getElementById(id)!);
     let frame = 0;
     function update() {
       frame = 0;
-      const middle = (window.innerHeight + 156) / 2;
-      const current = slides.findIndex(el => el.getBoundingClientRect().bottom > middle);
-      setIndex(current < 0 ? slides.length - 1 : current);
+      const line = window.innerWidth < 768 ? 152 : 175;
+      const tops = sections.map(el => el.getBoundingClientRect().top);
+      let active = 0;
+      tops.forEach((top, i) => {
+        if (top <= line && top > tops[active] + 1) active = i;
+      });
+      // Preserve a selected column when multiple examples share a desktop row.
+      const selected = stops.findIndex(([id]) => location.hash === '#' + id);
+      if (selected >= 0 && Math.abs(tops[selected] - tops[active]) < 2) active = selected;
+      setCurrent(active);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
     }
     update();
+    window.addEventListener('hashchange', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', schedule);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
   }, []);
 
-  function go(position: number) {
-    track.current?.children[position]?.scrollIntoView({ block: 'start' });
+  function jump(i: number) {
+    const id = stops[i][0];
+    if (location.hash === '#' + id) document.getElementById(id)?.scrollIntoView();
+    else location.hash = id;
+    setCurrent(i);
   }
 
   return (
-    <section id="benefits" aria-label="Wholesale scenarios" className="bg-white text-[#073732]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-10">
-        <div className="sticky top-[72px] z-20 bg-white/95 pt-3 backdrop-blur">
-          <div className="flex items-center justify-between gap-2">
-          <select aria-label="Choose a challenge" value={index} onChange={e => go(Number(e.target.value))}
-            className="rounded-xl border border-teal-900/20 bg-white p-2 text-sm">
-            {scenes.map(([name], i) => <option key={name} value={i}>{i+1}. {name}</option>)}
-          </select>
-          <div className="flex items-center gap-1">
-            <button className="rounded-full border p-3 disabled:opacity-30" disabled={!index} aria-label="Previous challenge" onClick={() => go(index-1)}><ArrowUp size={18}/></button>
-            <button className="rounded-full bg-teal-950 p-3 text-white disabled:opacity-30" disabled={index===scenes.length-1} aria-label="Next challenge" onClick={() => go(index+1)}><ArrowDown size={18}/></button>
-          </div>
-        </div>
-        <div className="mt-3 flex gap-1" aria-hidden="true">
-          {scenes.map(([name],i) => <span key={name} className={'h-1 flex-1 rounded-full ' + (i===index ? 'bg-orange-600' : 'bg-zinc-200')} />)}
-        </div>
-        </div>
-        <div ref={track} className="tour-track">
-          {scenes.map(([label,question,answer,title,...rows],j) => (
-            <article key={label} className="grid items-center gap-6 lg:grid-cols-2 lg:gap-20">
-              <div>
-                <p className="font-semibold text-orange-800">Inside MPANGO · {j+1} / {scenes.length}</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">{question}</h2>
-                <p className="mt-4 text-lg leading-7 text-zinc-600">{answer}</p>
-              </div>
-              <div className="rounded-3xl bg-[#073732] p-5 text-white sm:p-9">
-                <p className="text-sm text-teal-100">{label} · Sample data</p>
-                <h3 className="my-4 text-2xl font-semibold">{title}</h3>
-                <dl>{rows.map((row,i) => {
-                  const [key,value] = row.split('|');
-                  return <div key={row} className={'flex flex-wrap justify-between gap-2 py-3 ' + (i===2 ? 'rounded-xl bg-orange-100 px-3 text-orange-950' : 'border-t border-white/20')}>
-                    <dt className="flex items-center gap-2">{i===2 && <CheckCircle2 size={18}/>}{key}</dt><dd className="font-semibold">{value}</dd>
-                  </div>;
-                })}</dl>
-              </div>
-            </article>
+    <nav className="tour-nav" aria-label="Product tour">
+      <div className="wrap flex items-center justify-between gap-3">
+        <div className="chapter-links">
+          {chapters.map(({start,title,mobile},i) => (
+            <a key={title} href={'#'+stops[start][0]}
+              aria-current={current >= start && current < (chapters[i+1]?.start ?? stops.length) ? 'step' : undefined}>
+              <span className="hidden md:inline">{title}</span><span className="md:hidden">{mobile}</span>
+            </a>
           ))}
         </div>
-        <a className="block py-8 text-center font-semibold" href="#trial">Try MPANGO for free ↓</a>
+        <div className="flex items-center">
+          <select aria-label="Choose a challenge" value={current} onChange={e => jump(Number(e.target.value))}>
+            {stops.map(([id,label],i) => <option key={id} value={i}>{i+1}. {label}</option>)}
+          </select>
+          <button type="button" disabled={!current} aria-label="Previous challenge" onClick={() => jump(current - 1)}><ArrowUp size={17}/></button>
+          <button type="button" disabled={current === stops.length-1} aria-label="Next challenge" onClick={() => jump(current + 1)}><ArrowDown size={17}/></button>
+        </div>
+      </div>
+      <div className="tour-progress" style={{width: (current + 1) * 10 + '%'}}/>
+    </nav>
+  );
+}
+
+function Label({ step }: { step: number }) {
+  return <p className="eyebrow">{String(step).padStart(2,'0')} · {stops[step-1][1]}</p>;
+}
+
+export function StoryTour() {
+  const [quantity, setQuantity] = useState(8);
+  const left = 14 - quantity;
+  return (
+    <section id="benefits" aria-label="A day in wholesale">
+      <TourNav />
+      <div className="wrap">
+        <article className="spread scene" id="balance">
+          <div>
+            <Label step={1}/>
+            <h2>Hilltop calls again.<br/><em>What’s still due?</em></h2>
+            <p>The shop wants eight more cartons of cooking oil. Before you agree, check the last sale in MPANGO. Hilltop originally paid KES 8,000 on a KES 12,000 bill.</p>
+            <p className="caption">Try recording the difference on the sample receipt.</p>
+          </div>
+          <BalanceReceipt />
+        </article>
+        <div className="counter-stories">
+          <article id="handover" className="scene">
+            <ContactRound/><Label step={2}/>
+            <h3>Your rep leaves. Can you still reach the shop?</h3>
+            <p>Keep the buyer’s contact details with their orders. A colleague can pick up the conversation without the old rep’s phone.</p>
+          </article>
+          <article id="repeat" className="scene">
+            <History/><Label step={3}/>
+            <h3>“The usual, plus two.” How many is that?</h3>
+            <p>Look up order #0142. Hilltop bought six cartons last time. Read back eight for this delivery.</p>
+          </article>
+          <article id="lost" className="scene">
+            <ClipboardCheck/><Label step={4}/>
+            <h3>Did the order reach the office?</h3>
+            <p>Enter the request under Hilltop Stores. Ask the warehouse to match the goods to order #0143 before releasing them.</p>
+          </article>
+        </div>
+      </div>
+      <article id="warehouse" className="warehouse-band">
+        <div className="wrap spread scene">
+          <div>
+            <Label step={5}/>
+            <h2>How much is left<br/><em>after this order?</em></h2>
+            <p>Check what you have before promising a delivery. Try changing Hilltop’s eight cartons and see what stays on the shelf.</p>
+          </div>
+          <StockShelf quantity={quantity} setQuantity={setQuantity} />
+        </div>
+      </article>
+      <div className="wrap packing-stories">
+        <article id="units" className="scene">
+          <Label step={6}/>
+          <h3>Bottles or cartons?</h3>
+          <p>Read the unit back to the buyer. Multiply the number of cartons by 12 to check the bottle count.</p>
+          <div className="pack-math" aria-live="polite"><Truck/>{quantity} {quantity === 1 ? 'carton' : 'cartons'} × 12 <span>{quantity * 12} bottles</span></div>
+        </article>
+        <article id="split" className="scene">
+          <Label step={7}/>
+          <h3>What happens when you break a carton?</h3>
+          <p>Another shop wants five bottles. {left ? 'Open a carton and count the remaining seven bottles as loose stock.' : 'All 14 cartons are spoken for. Check for more stock before accepting this order.'}</p>
+          <div className="pack-math"><PackageOpen/>{left ? <>{left - 1} sealed {left === 2 ? 'carton' : 'cartons'} <span>+ 7 bottles</span></> : 'No stock left'}</div>
+        </article>
+      </div>
+      <div className="closing-band">
+        <article id="closing" className="wrap spread scene">
+          <div>
+            <Label step={8}/>
+            <h2>Two stops.<br/><em>Does the cash add up?</em></h2>
+            <p>The driver hands in KES 11,500. Match Hilltop’s original payment and the Market Road collection to the two receipts.</p>
+          </div>
+          <CashSheet />
+        </article>
+        <div className="wrap closing-stories">
+          <article id="terms" className="scene">
+            <Label step={9}/>
+            <h3>A new shop asks for credit.</h3>
+            <p>Check for previous purchases first. With no payment history, you might agree on payment at delivery for the first order.</p>
+            <div className="flex items-center gap-3 font-bold"><UserPlus size={20}/>Example · Payment on delivery</div>
+          </article>
+          <article id="restock" className="scene">
+            <Label step={10}/>
+            <h3>What needs restocking first?</h3>
+            <p>Compare stock with a week’s sales. In this example, oil will run out first.</p>
+            <div className="cover-row">Oil <span><i className="w-1/4"/></span> ½ week left</div>
+            <div className="cover-row">Rice <span><i className="w-full"/></span> 2 weeks left</div>
+          </article>
+        </div>
       </div>
     </section>
   );

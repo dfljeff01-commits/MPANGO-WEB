@@ -1,10 +1,23 @@
+import { Support } from './Support';
+import { ArrowUpRight } from 'lucide-react';
+
 export function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-[#fcfaf5]/95 backdrop-blur">
-      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-10">
-        <a href="#home" className="flex items-center gap-2 text-xl font-extrabold tracking-tight"><span aria-hidden="true" className="rounded-xl bg-orange-600 px-3 py-1.5 text-white">M</span>MPANGO</a>
-        <div className="hidden gap-9 font-medium md:flex"><a href="#benefits">Product tour</a><a href="#start">Getting started</a></div>
-        <a href="#trial" className="rounded-full border border-[#093b36] px-4 py-2 text-sm font-semibold hover:bg-white">Try for free</a>
+    <header className="site-bar">
+      <nav className="wrap flex items-center justify-between" aria-label="Main navigation">
+        <a href="#home" className="wordmark" aria-label="MPANGO home">
+          <img src="/favicon.svg" alt="" width="34" height="34" /> MPANGO
+        </a>
+        <div className="hidden gap-9 text-sm font-semibold md:flex">
+          <a href="#benefits">Product tour</a>
+          <a href="#warehouse">Inventory</a>
+          <a href="#closing">Payments</a>
+          <a href="#start">FAQ</a>
+        </div>
+        <div className="flex items-center gap-2">
+          <Support />
+          <a href="#trial" className="nav-cta">Try for free <ArrowUpRight size={17} /></a>
+        </div>
       </nav>
     </header>
   );

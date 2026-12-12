@@ -79,7 +79,7 @@ export function Support() {
     setFollow(guided && index === 0 && !channel);
     const reply = {
       answer,
-      target: trial ? 'trial' : 'benefits',
+      target: trial ? 'trial' : ['handover', 'balance', 'split', 'lost'][index] ?? 'benefits',
       link: trial ? (sw ? 'Omba jaribio bila malipo' : 'Request a free trial')
         : (sw ? 'Jinsi MPANGO inavyofanya kazi' : 'See how MPANGO helps'),
     };
@@ -88,8 +88,8 @@ export function Support() {
 
   return (
     <Dialog>
-      <DialogTrigger aria-label="Ask MPANGO" className="fixed bottom-5 right-4 z-40 flex h-14 items-center gap-2 rounded-full border-2 border-white bg-zinc-950 px-4 font-medium text-white shadow-lg hover:bg-zinc-700">
-        <MessageCircle /><span className="hidden sm:inline">Ask MPANGO</span>
+      <DialogTrigger aria-label="Ask MPANGO" className="flex h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold hover:bg-teal-950/5">
+        <MessageCircle size={20}/><span className="hidden lg:inline">Ask MPANGO</span>
       </DialogTrigger>
       <DialogContent className="bottom-3 left-auto right-3 top-auto flex h-[min(550px,calc(100dvh-1.5rem))] w-[min(390px,calc(100vw-1.5rem))] translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-3xl bg-white p-0 text-slate-950 sm:rounded-3xl" onOpenAutoFocus={event => {
         event.preventDefault();

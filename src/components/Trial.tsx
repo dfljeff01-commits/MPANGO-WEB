@@ -33,7 +33,7 @@ export function Trial() {
         <form onSubmit={submit} className="grid gap-5">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight">Try MPANGO for free</h2>
-            <p className="mt-2 text-zinc-600">Want to try this with one of your own customers? Leave your details and we’ll help you get started.</p>
+            <p className="mt-2 text-zinc-600">Leave your details and we’ll help you record your first sale.</p>
           </div>
           <label className="font-medium">Your name
             <input name="name" required autoComplete="name" maxLength={80} className="mt-2 block w-full rounded-xl border p-3" />
@@ -43,7 +43,7 @@ export function Trial() {
           </label>
           {state === 'invalid' && <p role="alert">Enter your name and a valid phone number or email.</p>}
           {state === 'error' && <p role="alert">We couldn’t confirm your request. Please try again later.</p>}
-          <button disabled={state === 'saving'} className="rounded-full bg-orange-700 py-4 font-semibold text-white hover:bg-orange-800">{state === 'saving' ? 'Sending…' : 'Request my free trial'}</button>
+          <button disabled={state === 'saving'} className="rounded-full bg-[#ae400e] py-4 font-semibold text-white hover:bg-orange-800">{state === 'saving' ? 'Sending…' : 'Request my free trial'}</button>
           <p className="text-sm text-zinc-600">By submitting, you agree that MPANGO may save your details and contact you about this trial.</p>
         </form>
       )}
