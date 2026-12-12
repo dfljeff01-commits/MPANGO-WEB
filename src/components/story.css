@@ -1,0 +1,26 @@
+.story .timer {
+  transform-origin: left;
+  animation: story-clock 13s linear forwards;
+}
+.story .reveal {
+  animation: story-show .55s ease-out backwards;
+}
+.story[data-running="false"] .timer,
+.story[data-running="false"] .reveal {
+  animation-play-state: paused;
+}
+.story[data-manual="true"] .reveal {
+  animation: none;
+}
+@keyframes story-clock {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes story-show {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story .reveal { animation: none; }
+  .story .timer { animation-timing-function: steps(1); }
+}
