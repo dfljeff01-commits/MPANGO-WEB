@@ -33,7 +33,7 @@ export function Trial() {
         <form onSubmit={submit} className="grid gap-5">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight">Try MPANGO for free</h2>
-            <p className="mt-2 text-zinc-600">Leave your details. We’ll contact you to help you get started with your first order.</p>
+            <p className="mt-2 text-zinc-600">Want to try this with one of your own customers? Leave your details and we’ll help you get started.</p>
           </div>
           <label className="font-medium">Your name
             <input name="name" required autoComplete="name" maxLength={80} className="mt-2 block w-full rounded-xl border p-3" />
