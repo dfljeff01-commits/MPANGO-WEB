@@ -9,17 +9,25 @@
   }
 }
 
-.tour-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.tour-track::-webkit-scrollbar { display: none; }
 .tour-track > article {
-  flex: 0 0 100%;
-  min-width: 0;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  scroll-margin-top: 156px;
+  min-height: clamp(430px, calc(100svh - 156px), 740px);
+  padding-block: clamp(2rem, 6vh, 5rem);
+  border-bottom: 1px solid #07373218;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tour-track > article {
+      animation: story-fade linear both;
+      animation-timeline: view(block 156px 0);
+    }
+    @keyframes story-fade {
+      0%, 100% { opacity: .18; }
+      26%, 74% { opacity: 1; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

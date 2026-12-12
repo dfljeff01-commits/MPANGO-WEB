@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUp, ArrowDown, CheckCircle2 } from 'lucide-react';
 import './story.css';
 
 const scenes = [
@@ -19,39 +19,53 @@ export function StoryTour() {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
+  useEffect(() => {
+    const slides = Array.from(track.current!.children);
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const middle = (window.innerHeight + 156) / 2;
+      const current = slides.findIndex(el => el.getBoundingClientRect().bottom > middle);
+      setIndex(current < 0 ? slides.length - 1 : current);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
   function go(position: number) {
-    const el = track.current;
-    const next = Math.min(scenes.length - 1, Math.max(0, position));
-    setIndex(next);
-    if (el) el.scrollLeft = el.clientWidth * next;
+    track.current?.children[position]?.scrollIntoView({ block: 'start' });
   }
 
   return (
     <section id="benefits" aria-label="Wholesale scenarios" className="bg-white text-[#073732]">
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-10 lg:py-16">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="sticky top-[72px] z-20 bg-white/95 pt-3 backdrop-blur">
+          <div className="flex items-center justify-between gap-2">
           <select aria-label="Choose a challenge" value={index} onChange={e => go(Number(e.target.value))}
             className="rounded-xl border border-teal-900/20 bg-white p-2 text-sm">
             {scenes.map(([name], i) => <option key={name} value={i}>{i+1}. {name}</option>)}
           </select>
           <div className="flex items-center gap-1">
-            <button className="rounded-full border p-3 disabled:opacity-30" disabled={!index} aria-label="Previous challenge" onClick={() => go(index-1)}><ArrowLeft size={18}/></button>
-            <button className="rounded-full bg-teal-950 p-3 text-white disabled:opacity-30" disabled={index===scenes.length-1} aria-label="Next challenge" onClick={() => go(index+1)}><ArrowRight size={18}/></button>
+            <button className="rounded-full border p-3 disabled:opacity-30" disabled={!index} aria-label="Previous challenge" onClick={() => go(index-1)}><ArrowUp size={18}/></button>
+            <button className="rounded-full bg-teal-950 p-3 text-white disabled:opacity-30" disabled={index===scenes.length-1} aria-label="Next challenge" onClick={() => go(index+1)}><ArrowDown size={18}/></button>
           </div>
         </div>
-        <div className="my-5 flex gap-1" aria-hidden="true">
+        <div className="mt-3 flex gap-1" aria-hidden="true">
           {scenes.map(([name],i) => <span key={name} className={'h-1 flex-1 rounded-full ' + (i===index ? 'bg-orange-600' : 'bg-zinc-200')} />)}
         </div>
-        <div ref={track} className="tour-track" tabIndex={0} aria-label="Swipe or use left and right arrow keys" role="group"
-          onScroll={e => setIndex(Math.max(0, Math.min(scenes.length-1, Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))))}
-          onKeyDown={e => {
-            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-              e.preventDefault();
-              go(index + (e.key === 'ArrowRight' ? 1 : -1));
-            }
-          }}>
+        </div>
+        <div ref={track} className="tour-track">
           {scenes.map(([label,question,answer,title,...rows],j) => (
-            <article key={label} aria-hidden={index !== j} className="grid content-start items-center gap-6 lg:grid-cols-2 lg:gap-20">
+            <article key={label} className="grid items-center gap-6 lg:grid-cols-2 lg:gap-20">
               <div>
                 <p className="font-semibold text-orange-800">Inside MPANGO · {j+1} / {scenes.length}</p>
                 <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">{question}</h2>
@@ -70,12 +84,7 @@ export function StoryTour() {
             </article>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap justify-between gap-3 text-sm font-semibold">
-          <span className="text-zinc-500">← Swipe to explore →</span>
-          {index < scenes.length-1
-            ? <button onClick={() => go(index+1)}>Next · {scenes[index+1][0]} →</button>
-            : <a href="#trial">Try MPANGO for free ↓</a>}
-        </div>
+        <a className="block py-8 text-center font-semibold" href="#trial">Try MPANGO for free ↓</a>
       </div>
     </section>
   );
