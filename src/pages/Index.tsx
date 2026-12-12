@@ -7,6 +7,7 @@ import { WorkflowSection } from '@/components/WorkflowSection';
 import { FaqSection } from '@/components/FaqSection';
 import { LaunchSection } from '@/components/LaunchSection';
 import { Footer } from '@/components/Footer';
+import { Support } from '@/components/Support';
 
 const Index = () => (
   <>
@@ -22,6 +23,7 @@ const Index = () => (
       <LaunchSection />
     </main>
     <Footer />
+    <Support />
   </>
 );
 
