@@ -11,8 +11,8 @@ const audiences = [
   {
     icon: Store,
     title: 'Retailers & business buyers',
-    question: 'Was my request received, confirmed and moved forward?',
-    description: 'Follow the order journey with less uncertainty and less repeated follow-up.',
+    question: 'How much stock should I expect on Friday?',
+    description: 'Check the agreed quantity and see whether the goods have left the warehouse.',
     needs: ['Clear requests', 'Visible confirmation', 'Shared progress'],
   },
   {
@@ -31,11 +31,11 @@ export const AudienceSection = () => (
         <div>
           <p className="section-kicker text-orange-300">Who it&apos;s for</p>
           <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-0.035em] text-white sm:text-5xl">
-            One order. Different questions. Shared clarity.
+            Who needs to know what changed?
           </h2>
         </div>
         <p className="max-w-xl text-lg leading-8 text-slate-300 lg:justify-self-end">
-          Every role needs a different view of the work, but no one should have to reconstruct the story from scattered conversations.
+          When stock runs short, buyers need a revised quantity and warehouse staff need clear packing instructions.
         </p>
       </div>
 
@@ -63,7 +63,7 @@ export const AudienceSection = () => (
       </div>
 
       <div className="mt-10 rounded-3xl border border-white/10 bg-gradient-to-r from-primary/15 via-white/[0.04] to-transparent px-7 py-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-9">
-        <p className="text-lg font-extrabold">Different responsibilities should not mean different versions of the truth.</p>
+        <p className="text-lg font-extrabold">One agreed quantity for everyone.</p>
         <p className="mt-3 text-sm leading-6 text-slate-400 sm:mt-0 sm:max-w-md sm:text-right">
           MPANGO is designed around one shared order record with context that stays connected.
         </p>

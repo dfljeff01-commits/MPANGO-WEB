@@ -5,25 +5,25 @@ const steps = [
     icon: Store,
     number: '01',
     title: 'Prepare the order',
-    description: 'A retailer or business buyer prepares a clear request from the available catalogue.',
+    description: 'A retailer requests 12 cartons of cooking oil for Friday.',
   },
   {
     icon: ShoppingCart,
     number: '02',
     title: 'Review and confirm',
-    description: 'The wholesaler reviews availability, agreed terms and the complete order record.',
+    description: 'Sales finds 10 in stock. The buyer accepts 10 and agrees to pay on delivery.',
   },
   {
     icon: PackageCheck,
     number: '03',
-    title: 'Coordinate fulfilment',
-    description: 'Payment and delivery status stay connected to the same operational flow.',
+    title: 'Pack and dispatch',
+    description: 'The warehouse sends 10 cartons and marks the order as dispatched. Payment is still due.',
   },
   {
     icon: BarChart3,
     number: '04',
-    title: 'Learn from activity',
-    description: 'Structured records create a stronger foundation for planning and decisions.',
+    title: 'Confirm receipt',
+    description: 'The buyer counts 10 cartons and pays on delivery. Sales records the payment.',
   },
 ];
 
@@ -32,9 +32,9 @@ export const WorkflowSection = () => (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl text-center">
         <p className="section-kicker">How it works</p>
-        <h2 className="section-title mt-5">A clearer path through every order.</h2>
+        <h2 className="section-title mt-5">From 12 requested to 10 delivered</h2>
         <p className="mt-6 text-lg leading-8 text-slate-600">
-          Each role sees the same core record while keeping a clear next action at every stage.
+          Follow the cooking oil order through a stock shortage.
         </p>
       </div>
 

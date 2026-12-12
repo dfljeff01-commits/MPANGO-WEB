@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     question: 'How can I request early access?',
-    answer: 'Pilot onboarding details will be published alongside the MVP. Until an official channel is ready, this website intentionally does not collect or pretend to submit contact details.',
+    answer: 'Pilot registration is not open yet. Check this page for participating countries and sign-up instructions.',
   },
 ];
 
@@ -32,9 +32,9 @@ export const FaqSection = () => (
     <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20 lg:px-8">
       <div className="lg:sticky lg:top-28 lg:self-start">
         <p className="section-kicker">Common questions</p>
-        <h2 className="section-title mt-5">Clear answers, before you commit.</h2>
+        <h2 className="section-title mt-5">Pilot access and availability</h2>
         <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">
-          The product is still taking shape, but its status and intended boundaries should never be ambiguous.
+          The sample order uses fictional data. Exploring it won’t place an order or transfer money.
         </p>
       </div>
 

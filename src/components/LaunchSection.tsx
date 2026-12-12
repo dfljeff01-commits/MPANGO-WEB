@@ -24,10 +24,10 @@ export const LaunchSection = () => (
               Product status
             </div>
             <h2 className="mt-7 max-w-2xl text-4xl font-extrabold leading-tight tracking-[-0.035em] text-slate-950 sm:text-5xl">
-              A focused MVP, built around the core journey.
+              MPANGO is in development.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              The priority is to make the essential wholesale workflow useful and reliable before adding external integrations or market-specific layers.
+              The first version focuses on helping teams confirm quantities, record payment terms and follow deliveries. Pilot dates are still to be confirmed.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-[52px] rounded-full px-7 font-bold">
@@ -55,7 +55,7 @@ export const LaunchSection = () => (
               </ul>
             </div>
             <div className="bg-orange-50 p-7 sm:p-9 lg:p-10">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-700">Confirmed at launch</p>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-700">Details to come</p>
               <ul className="mt-6 space-y-4">
                 {publishedAtLaunch.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-orange-950/75">

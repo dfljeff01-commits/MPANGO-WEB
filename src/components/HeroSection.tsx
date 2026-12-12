@@ -1,37 +1,19 @@
-import {
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  ClipboardList,
-  CreditCard,
-  PackageCheck,
-} from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const workspaceItems = [
-  {
-    icon: ClipboardList,
-    label: 'Order received',
-    detail: 'Ready for review',
-    tone: 'bg-orange-50 text-orange-700',
-  },
-  {
-    icon: CreditCard,
-    label: 'Terms recorded',
-    detail: 'Confirmation pending',
-    tone: 'bg-sky-50 text-sky-700',
-  },
-  {
-    icon: PackageCheck,
-    label: 'Dispatch planned',
-    detail: 'Status shared',
-    tone: 'bg-emerald-50 text-emerald-700',
-  },
+const stages = [
+  ['Request', '12 cartons requested', 'The retailer needs 12 cartons of cooking oil by Friday.', 'Sales checks available stock.'],
+  ['Confirm', '10 cartons agreed', 'Only 10 cartons are available. The retailer accepts 10 for Friday, payable on delivery.', 'The warehouse packs 10 cartons.'],
+  ['Dispatch', '10 cartons dispatched', 'The driver leaves with 10 cartons. Payment is still due on delivery.', 'The retailer checks the quantity on arrival.'],
+  ['Delivery', '10 cartons received', 'The retailer confirms receipt. Sales records the payment received on delivery.', 'The retailer can reorder the remaining 2 cartons.'],
 ];
 
 export const HeroSection = () => {
+  const [step, setStep] = useState(0);
+  const [, title, detail, action] = stages[step];
   return (
-    <section id="home" className="relative overflow-hidden bg-slate-950 pb-20 pt-32 text-white sm:pb-24 sm:pt-36 lg:min-h-[780px] lg:pb-28 lg:pt-40">
+    <section id="home" className="relative overflow-hidden bg-slate-950 pb-20 pt-32 text-white sm:pb-24 sm:pt-36 lg:pb-28 lg:pt-40">
       <div className="hero-grid absolute inset-0 opacity-35" aria-hidden="true" />
       <div className="absolute -left-32 top-12 h-80 w-80 rounded-full bg-primary/20 blur-[110px]" aria-hidden="true" />
       <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-amber-300/10 blur-[120px]" aria-hidden="true" />
@@ -40,23 +22,22 @@ export const HeroSection = () => {
         <div className="max-w-3xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-200 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_16px_rgba(251,146,60,0.9)]" />
-            Built for East African wholesale operations
+            East Africa · In development
           </div>
 
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-7xl">
-            Know what&apos;s happening with every order.
-            <span className="mt-2 block text-gradient">Keep trade moving from request to delivery.</span>
+          <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+            Wholesale orders,
+            <span className="mt-2 block text-gradient">from request to delivery.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-            MPANGO is being built as a shared workspace for wholesalers, retailers and operations teams
-            to coordinate orders, payment status and fulfilment without losing context across calls, chats and spreadsheets.
+            MPANGO brings buyers, sales teams and warehouses together around one order. See what was agreed, what shipped and who needs to act next.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-[52px] rounded-full px-7 text-base font-bold shadow-brand">
-              <a href="#workflow">
-                See how MPANGO works
+              <a href="#example">
+                Explore a sample order
                 <ArrowRight className="h-5 w-5" />
               </a>
             </Button>
@@ -65,61 +46,42 @@ export const HeroSection = () => {
             </Button>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
-            {['Fewer missed details', 'Clearer ownership', 'One shared order record'].map((item) => (
-              <span key={item} className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-orange-400" />
-                {item}
-              </span>
+        </div>
+        <section id="example" aria-label="Interactive sample order" className="scroll-mt-24 rounded-3xl bg-white p-5 text-slate-950 shadow-2xl sm:p-8">
+          <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-widest text-slate-600">
+            <span>Sample order · 0142</span>
+            <Package aria-hidden="true" className="text-orange-600" />
+          </div>
+          <h2 className="mt-4 text-2xl font-bold">Cooking oil</h2>
+          <p className="mt-1 text-sm text-slate-600">Requested delivery · Friday</p>
+          <div role="group" aria-label="Select an order stage" className="my-6 grid grid-cols-2 gap-1 sm:grid-cols-4">
+            {stages.map(([label], index) => (
+              <button key={label} type="button" aria-pressed={index === step}
+                onClick={() => setStep(index)}
+                className="min-h-12 rounded-lg bg-slate-100 text-sm font-bold hover:bg-orange-100 aria-pressed:bg-slate-950 aria-pressed:text-white">
+                {label}
+              </button>
             ))}
           </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-xl lg:mx-0 lg:justify-self-end">
-          <div className="absolute -inset-8 rounded-[2.5rem] bg-gradient-to-br from-primary/25 to-transparent blur-3xl" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.08] p-3 shadow-2xl backdrop-blur-xl">
-            <div className="rounded-[1.5rem] bg-slate-50 p-5 text-slate-950 sm:p-7">
-              <div className="flex items-start justify-between gap-5 border-b border-slate-200 pb-5">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Illustrative workspace</p>
-                  <h2 className="mt-2 text-xl font-extrabold tracking-tight">One order, shared context</h2>
-                </div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-white">
-                  <BarChart3 className="h-5 w-5" />
-                </div>
-              </div>
-
-              <div className="mt-5 grid gap-3">
-                {workspaceItems.map((item, index) => (
-                  <div key={item.label} className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-transform hover:-translate-y-0.5">
-                    <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.tone}`}>
-                      <item.icon className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-4">
-                        <p className="font-bold text-slate-900">{item.label}</p>
-                        <span className="text-xs font-bold text-slate-400">0{index + 1}</span>
-                      </div>
-                      <p className="mt-1 text-sm text-slate-500">{item.detail}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-5 rounded-2xl bg-slate-950 p-5 text-white">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-orange-300">One shared view</p>
-                    <p className="mt-2 text-sm leading-6 text-slate-300">Give every role the context needed to move the order forward.</p>
-                  </div>
-                  <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary sm:flex">
-                    <ArrowRight className="h-5 w-5" />
-                  </div>
-                </div>
-              </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div className="flex gap-1" aria-hidden="true">
+              {stages.map(([label], index) => (
+                <span key={label} className={index <= step ? 'h-1 flex-1 bg-orange-500' : 'h-1 flex-1 bg-slate-200'} />
+              ))}
+            </div>
+            <h3 className="mt-5 text-xl font-bold">{title}</h3>
+            <p className="mt-2 min-h-24 leading-6 text-slate-600">{detail}</p>
+            <div className="rounded-xl bg-orange-50 p-4 text-orange-950">
+              <p className="text-xs font-bold uppercase tracking-widest text-orange-800">Next action</p>
+              <p className="mt-1 font-semibold">{action}</p>
             </div>
           </div>
-        </div>
+          <button type="button" onClick={() => setStep((step + 1) % stages.length)}
+            className="mt-3 flex min-h-12 items-center gap-2 font-bold text-orange-800 hover:underline">
+            {step === stages.length - 1 ? 'Restart example' : 'Next stage'}
+            <ArrowRight aria-hidden="true" size={18} />
+          </button>
+        </section>
       </div>
     </section>
   );
