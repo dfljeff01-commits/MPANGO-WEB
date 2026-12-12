@@ -7,8 +7,8 @@ const topics = [
     answer: 'Keep the shop contact, last order and open balance together. Ask the next rep to confirm the next delivery with the shop.', target: 'example', link: 'Try the handover demo' },
   { label: 'Unpaid orders', match: /cash|credit|debt|unpaid|paid|owes?|payment|balance|invoice|collection/i,
     answer: 'Match each collection to its order number. For partial payments, record the amount received and assign someone to follow up on the balance. I cannot access real accounts.', target: 'workflow', link: 'See closing checks' },
-  { label: 'WhatsApp', match: /whatsapp|sms|message/i,
-    answer: 'Enter the request manually and confirm changes with the buyer before packing. The demo does not import private chats.', target: 'example', link: 'Follow a sample order' },
+  { label: 'Split packs', match: /split|carton|bottle|stock|pack size/i,
+    answer: 'Start with 10 cartons of 12 bottles. Sell two cartons and five bottles. You have seven sealed cartons and seven loose bottles left.', target: 'stock', link: 'Try the stock example' },
   { label: 'Dispatch', match: /dispatch|warehouse|packing|delivery/i,
     answer: 'Check the shop and packed quantity against the confirmed order. If the record is missing, check with the office before releasing goods.', target: 'workflow', link: 'See order checks' },
   { label: 'Workload', match: /copy|manual|hours?|minutes?|time|workload/i,
@@ -17,7 +17,7 @@ const topics = [
 const local = [
   ['Makabidhiano', 'Hifadhi mawasiliano ya duka, oda ya mwisho na salio. Mwombe mwakilishi mpya athibitishe tarehe ya kupeleka bidhaa.', /mwakilishi|muuzaji/],
   ['Madeni', 'Linganisha kila malipo na nambari ya oda. Andika kiasi kilicholipwa na ufuatilie salio.', /deni|madeni|malipo|pesa/],
-  ['WhatsApp', 'Andika oda mwenyewe na uthibitishe mabadiliko na mnunuzi kabla ya kufunga bidhaa.', /ujumbe/],
+  ['Katoni na chupa', 'Una katoni 10 za chupa 12 kila moja. Ukiuza katoni 2 na chupa 5, unabakiwa na katoni 7 na chupa 7.', /katoni|chupa/],
   ['Usafirishaji', 'Hakikisha duka na idadi ya bidhaa zinalingana na oda kabla ya kutoa bidhaa.', /ghala|usafiri/],
   ['Muda', 'Zidisha oda za kila siku kwa dakika za kunakili kila oda na siku za kazi. Gawa kwa 60 kupata saa.', /muda|saa/],
 ] as const;
@@ -43,10 +43,10 @@ export function Support() {
   async function ask(question: string) {
     if (!question || busy) return;
     setDraft('');
-    const restricted = /pricing|price|cost|m-?pesa|integrat|register|contact us|refund|bei|jisajili/i.test(question);
+    const restricted = /integrat|sync|import|messaging|pricing|price|cost|m-?pesa|integrat|register|contact us|refund|bei|jisajili/i.test(question);
     const index = restricted ? -1 : topics.findIndex((topic, i) =>
       topic.match.test(question) || question === local[i][0] || local[i][2].test(question.toLowerCase()));
-    const channel = follow && !restricted && /phone|call|whatsapp|sms|simu|ujumbe|direct|moja kwa moja/i.test(question);
+    const channel = follow && !restricted && /phone|call|simu|direct|moja kwa moja/i.test(question);
     const topic = topics[channel ? 0 : index];
     const prompt = sw ? 'Oda huingia kwa simu ya mwakilishi au moja kwa moja ofisini?' : 'Do orders go to a rep’s phone or directly to your office?';
     let answer = sw ? (local[index]?.[1] ?? 'Sina jibu la uhakika. Chagua mada hapa chini.') : (topic ?? unknown).answer;

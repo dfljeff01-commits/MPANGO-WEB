@@ -3,7 +3,7 @@ import { ArrowRight, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const stages = [
-  ['Enquiry', 'Only your rep has the order', 'A shop orders six cartons by WhatsApp. Your rep is away and the warehouse has no record of the request.', 'Record the shop and its order in MPANGO.'],
+  ['Enquiry', 'Only your rep has the order', 'A shop asks your rep for six cartons. Your rep is away and the warehouse has no record of the request.', 'Record the shop and its order in MPANGO.'],
   ['Record', 'Your team can find order 0142', 'Sales enters the shop contact, six cartons and payment on delivery. The shop confirms the details.', 'Match the warehouse request to order 0142.'],
   ['Dispatch', 'Six cartons checked against 0142', 'The warehouse checks the shop and quantity before releasing stock. Sales records dispatch. Payment is still due.', 'Check the collection against the order.'],
   ['Handover', 'A new rep can pick up the account', 'The office confirms payment and marks 0142 paid. The next rep can see the shop contact, last purchase and terms.', 'Use that history to follow up with the shop.'],
@@ -27,7 +27,7 @@ export const HeroSection = () => {
           </h2>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-            When orders stay on a sales rep’s phone, you can lose both the sale and the customer. With MPANGO, keep the shop contact, order and payment history together so another rep can take over.
+            When orders stay on a sales rep’s phone, you can lose both the sale and the customer. See how a shared order record helps another rep take over.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -38,7 +38,7 @@ export const HeroSection = () => {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-[52px] rounded-full border-white/20 bg-white/5 px-7 text-base font-bold text-white hover:bg-white/10 hover:text-white">
-              <a href="#calculator">Estimate time</a>
+              <a href="#stock">Try split packs</a>
             </Button>
           </div>
 
@@ -48,7 +48,7 @@ export const HeroSection = () => {
             <span>Illustrative demo</span>
             <Package aria-hidden="true" className="text-orange-600" />
           </div>
-          <h2 className="mt-4 text-2xl font-bold">A shop orders by WhatsApp</h2>
+          <h2 className="mt-4 text-2xl font-bold">Six cartons. One missing order.</h2>
           <p className="mt-1 text-sm text-slate-600">6 cartons · Payment on delivery</p>
 
           <div role="group" aria-label="Select an order stage" className="my-6 grid grid-cols-2 gap-1 sm:grid-cols-4">

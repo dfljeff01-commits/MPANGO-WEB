@@ -1,8 +1,8 @@
 const challenges = [
   ['Orders go missing', 'A rep leaves and takes the shop contacts and order history along.', 'Keep the shop contact and confirmed orders together so another rep can follow up.'],
-  ['Messages get misread', 'A shop changes a quantity by SMS after calling. Someone packs the original amount.', 'Enter the latest quantity once and confirm it with the shop before packing.'],
+  ['Cartons get confused with units', 'The order says six. Does the buyer mean cartons or bottles?', 'Confirm the pack size and list full cartons and loose bottles separately before packing.'],
   ['Cash is hard to trace', 'A driver returns with cash from several shops. Which invoices are still open?', 'Match each collection to its order. Keep credit sales separate from cash received.'],
-  ['New shops are hard to reach', 'Every repeat order depends on a visit from a rep.', 'Give shops a direct way to order from your catalogue. Agree first-order terms before offering credit.'],
+  ['New shops are hard to reach', 'Every repeat order depends on a visit from a rep.', 'Agree on a regular reorder day with each shop. Agree first-order terms before offering credit.'],
   ['Dispatch takes hours', 'Staff rewrite the same order for sales, packing and delivery.', 'Use confirmed orders as the packing list and mark each dispatch against the original order.'],
   ['Restocking is guesswork', 'A busy week tells you little about which products shops actually reordered.', 'Compare quantities sold by product and shop across recent orders before buying more stock.'],
 ];

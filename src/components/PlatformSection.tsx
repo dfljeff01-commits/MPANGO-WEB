@@ -23,7 +23,7 @@ export function PlatformSection() {
         What sold today?<br /><span className="text-[#bf4700]">What’s still owed?</span>
       </h1>
       <p className="mx-auto mt-6 max-w-xl px-2 text-lg leading-snug tracking-tight text-zinc-600 sm:text-2xl">
-        Follow each sale from the shop’s first message to the last payment, even when your rep is away.
+        Follow each sale from the first order to the last payment, even when your rep is away.
       </p>
       <div className="my-8 flex flex-wrap items-center justify-center gap-6">
         <a href="#platform" className="rounded-full bg-zinc-950 px-6 py-3 font-medium text-white hover:bg-zinc-700">Explore the numbers</a>

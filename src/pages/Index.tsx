@@ -1,3 +1,4 @@
+import { StockDemo } from '@/components/StockDemo';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
 import { CapabilityStrip } from '@/components/CapabilityStrip';
@@ -16,6 +17,7 @@ const Index = () => (
     <main id="main-content">
       <PlatformSection />
       <HeroSection />
+      <StockDemo />
       <CapabilityStrip />
       <AudienceSection />
       <WorkflowSection />

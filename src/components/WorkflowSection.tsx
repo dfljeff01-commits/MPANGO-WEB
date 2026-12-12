@@ -11,7 +11,7 @@ const steps = [
     icon: ShoppingCart,
     number: '02',
     title: 'Log the next order',
-    description: 'Enter the items and quantities from the call or message. Confirm them with the buyer.',
+    description: 'Enter the product, pack size and quantity. Confirm them with the buyer.',
   },
   {
     icon: PackageCheck,

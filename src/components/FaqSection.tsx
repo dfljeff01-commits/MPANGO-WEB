@@ -6,8 +6,8 @@ const faqs = [
     answer: 'A private message stays invisible until someone records it. Ask shops to order directly through the business and have warehouse staff check each release against a confirmed order. The demo shows that process. It cannot guarantee that every sale is recorded.',
   },
   {
-    question: 'Can my customers keep using WhatsApp?',
-    answer: 'In the example, your team enters phone, SMS or WhatsApp requests manually. The demo does not read private messages or import chats.',
+    question: 'How do I count stock after opening a carton?',
+    answer: 'Count each unopened carton once and add the loose bottles. With 12 bottles per carton, seven sealed cartons and seven loose bottles give you 91 bottles in total.',
   },
   {
     question: 'How do I check cash collected on delivery?',

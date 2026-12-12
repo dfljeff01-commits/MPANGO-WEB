@@ -15,7 +15,7 @@ export const LaunchSection = () => {
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-orange-900">Your workload calculator</p>
           <h2 className="section-title mt-4">How much time goes into copying orders?</h2>
-          <p className="mt-5 leading-7">Think about the time spent moving details from a message to a notebook, then to a packing list. Adjust the example to match your day.</p>
+          <p className="mt-5 leading-7">Think about the time spent moving details from an order slip to a ledger, then to a packing list. Adjust the example to match your day.</p>
           <div className="mt-8 grid gap-4">
             {inputs.map(({ label, max }, i) => (
               <label key={label} className="font-semibold">
