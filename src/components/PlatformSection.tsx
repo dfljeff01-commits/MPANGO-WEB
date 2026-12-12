@@ -10,7 +10,7 @@ const capabilities = [
   {
     icon: ShoppingBasket,
     number: '01',
-    title: 'Capture every order',
+    title: 'Identify the buyer',
     description: 'Keep the request, customer and selected products together from the first step.',
   },
   {
@@ -28,8 +28,8 @@ const capabilities = [
   {
     icon: BarChart3,
     number: '04',
-    title: 'Learn from activity',
-    description: 'Build a more useful record of demand, customer activity and day-to-day operations.',
+    title: 'Hand over the account',
+    description: 'Give the next rep the shop contact, past orders and outstanding balance.',
   },
 ];
 
@@ -39,15 +39,15 @@ export const PlatformSection = () => (
       <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="section-kicker">The platform</p>
-          <h2 className="section-title mt-5">What changed since the buyer called?</h2>
+          <h2 className="section-title mt-5">Would you spot an unrecorded sale?</h2>
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-            A buyer asks for 12 cartons by phone, then agrees to 10 in a message. Which quantity will the warehouse pack?
+            A shop calls about a delivery. Your warehouse has already released the goods, but the office cannot find the order. Who authorised it? Who collected payment?
           </p>
 
           <div className="mt-9 rounded-2xl border border-orange-200 bg-orange-50 p-5">
-            <p className="text-sm font-bold text-orange-900">Before packing</p>
+            <p className="text-sm font-bold text-orange-900">A rule for your warehouse</p>
             <p className="mt-2 text-sm leading-6 text-orange-800/80">
-              Check the agreed quantity, delivery day and payment terms on the same order.
+              Ask for a confirmed order number before goods leave. If it’s missing, check with the office first.
             </p>
           </div>
         </div>

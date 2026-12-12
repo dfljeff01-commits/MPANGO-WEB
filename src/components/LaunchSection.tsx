@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, Clock3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const currentFocus = [
-  'The core order journey',
+  'Company order records',
   'Customer and product records',
   'Clear ownership and shared status',
 ];
@@ -27,7 +27,7 @@ export const LaunchSection = () => (
               MPANGO is in development.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              The first version focuses on helping teams confirm quantities, record payment terms and follow deliveries. Pilot dates are still to be confirmed.
+              Our first priority is helping wholesalers trace a sale from a shop’s request to dispatch and payment, even when the sales rep changes. Pilot dates are still to be confirmed.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-[52px] rounded-full px-7 font-bold">

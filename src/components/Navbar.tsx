@@ -3,9 +3,9 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navigation = [
-  { label: 'Platform', href: '#platform' },
-  { label: "Who it's for", href: '#audience' },
-  { label: 'Workflow', href: '#workflow' },
+  { label: 'Order control', href: '#platform' },
+  { label: "Challenges", href: '#audience' },
+  { label: 'First steps', href: '#workflow' },
   { label: 'FAQ', href: '#faq' },
   { label: 'MVP status', href: '#mvp-status' },
 ];

@@ -3,10 +3,10 @@ import { ArrowRight, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const stages = [
-  ['Request', '12 cartons requested', 'The retailer needs 12 cartons of cooking oil by Friday.', 'Sales checks available stock.'],
-  ['Confirm', '10 cartons agreed', 'Only 10 cartons are available. The retailer accepts 10 for Friday, payable on delivery.', 'The warehouse packs 10 cartons.'],
-  ['Dispatch', '10 cartons dispatched', 'The driver leaves with 10 cartons. Payment is still due on delivery.', 'The retailer checks the quantity on arrival.'],
-  ['Delivery', '10 cartons received', 'The retailer confirms receipt. Sales records the payment received on delivery.', 'The retailer can reorder the remaining 2 cartons.'],
+  ['Enquiry', 'Only your rep has the order', 'A shop orders six cartons by WhatsApp. Your rep is away and the warehouse has no record of the request.', 'Record the shop and its order in MPANGO.'],
+  ['Record', 'Your team can find order 0142', 'Sales enters the shop contact, six cartons and payment on delivery. The shop confirms the details.', 'Match the warehouse request to order 0142.'],
+  ['Dispatch', 'Six cartons checked against 0142', 'The warehouse checks the shop and quantity before releasing stock. Sales records dispatch. Payment is still due.', 'Check the collection against the order.'],
+  ['Handover', 'A new rep can pick up the account', 'The office confirms payment and marks 0142 paid. The next rep can see the shop contact, last purchase and terms.', 'Use that history to follow up with the shop.'],
 ];
 
 export const HeroSection = () => {
@@ -26,34 +26,34 @@ export const HeroSection = () => {
           </div>
 
           <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl xl:text-7xl">
-            Wholesale orders,
-            <span className="mt-2 block text-gradient">from request to delivery.</span>
+            Your rep got the order.
+            <span className="mt-2 block text-gradient">Did your business?</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-            MPANGO brings buyers, sales teams and warehouses together around one order. See what was agreed, what shipped and who needs to act next.
+            When orders stay on a sales rep’s phone, you can lose both the sale and the customer. MPANGO is being built for East African wholesalers to keep customer details, orders and payments in company records.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-[52px] rounded-full px-7 text-base font-bold shadow-brand">
               <a href="#example">
-                Explore a sample order
+                Try the handover demo
                 <ArrowRight className="h-5 w-5" />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-[52px] rounded-full border-white/20 bg-white/5 px-7 text-base font-bold text-white hover:bg-white/10 hover:text-white">
-              <a href="#audience">Who it&apos;s for</a>
+              <a href="#audience">More challenges</a>
             </Button>
           </div>
 
         </div>
         <section id="example" aria-label="Interactive sample order" className="scroll-mt-24 rounded-3xl bg-white p-5 text-slate-950 shadow-2xl sm:p-8">
           <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-widest text-slate-600">
-            <span>Sample order · 0142</span>
+            <span>Illustrative demo</span>
             <Package aria-hidden="true" className="text-orange-600" />
           </div>
-          <h2 className="mt-4 text-2xl font-bold">Cooking oil</h2>
-          <p className="mt-1 text-sm text-slate-600">Requested delivery · Friday</p>
+          <h2 className="mt-4 text-2xl font-bold">A shop orders by WhatsApp</h2>
+          <p className="mt-1 text-sm text-slate-600">6 cartons · Payment on delivery</p>
           <div role="group" aria-label="Select an order stage" className="my-6 grid grid-cols-2 gap-1 sm:grid-cols-4">
             {stages.map(([label], index) => (
               <button key={label} type="button" aria-pressed={index === step}
@@ -78,7 +78,7 @@ export const HeroSection = () => {
           </div>
           <button type="button" onClick={() => setStep((step + 1) % stages.length)}
             className="mt-3 flex min-h-12 items-center gap-2 font-bold text-orange-800 hover:underline">
-            {step === stages.length - 1 ? 'Restart example' : 'Next stage'}
+            {step === stages.length - 1 ? 'Restart example' : ['Record the order', 'Check dispatch', 'Hand over the account'][step]}
             <ArrowRight aria-hidden="true" size={18} />
           </button>
         </section>

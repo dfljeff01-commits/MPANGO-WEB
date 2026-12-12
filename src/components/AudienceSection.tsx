@@ -1,73 +1,33 @@
-import { Check, Store, UsersRound, Warehouse } from 'lucide-react';
-
-const audiences = [
-  {
-    icon: Warehouse,
-    title: 'Wholesalers & distributors',
-    question: 'What demand is coming in, and what have we committed to?',
-    description: 'See incoming requests with the customer, products, terms and current status in one place.',
-    needs: ['Structured demand', 'Customer context', 'Clear commitments'],
-  },
-  {
-    icon: Store,
-    title: 'Retailers & business buyers',
-    question: 'How much stock should I expect on Friday?',
-    description: 'Check the agreed quantity and see whether the goods have left the warehouse.',
-    needs: ['Clear requests', 'Visible confirmation', 'Shared progress'],
-  },
-  {
-    icon: UsersRound,
-    title: 'Sales & operations teams',
-    question: 'Who owns the next action, and where does this order need attention?',
-    description: 'Work from the same order record while keeping hand-offs and responsibilities visible.',
-    needs: ['Clear ownership', 'Fewer hand-off gaps', 'Reliable records'],
-  },
+const challenges = [
+  ['Orders go missing', 'A rep leaves and takes the shop contacts and order history along.', 'Keep the shop contact and confirmed orders together so another rep can follow up.'],
+  ['Messages get misread', 'A shop changes a quantity by SMS after calling. Someone packs the original amount.', 'Enter the latest quantity once and confirm it with the shop before packing.'],
+  ['Cash is hard to trace', 'A driver returns with cash from several shops. Which invoices are still open?', 'Match each collection to its order. Keep credit sales separate from cash received.'],
+  ['New shops are hard to reach', 'Every repeat order depends on a visit from a rep.', 'Give shops a direct way to order from your catalogue. Agree first-order terms before offering credit.'],
+  ['Dispatch takes hours', 'Staff rewrite the same order for sales, packing and delivery.', 'Use confirmed orders as the packing list and mark each dispatch against the original order.'],
+  ['Restocking is guesswork', 'A busy week tells you little about which products shops actually reordered.', 'Compare quantities sold by product and shop across recent orders before buying more stock.'],
 ];
 
 export const AudienceSection = () => (
   <section id="audience" className="section-shell bg-slate-950 text-white">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end">
-        <div>
-          <p className="section-kicker text-orange-300">Who it&apos;s for</p>
-          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-0.035em] text-white sm:text-5xl">
-            Who needs to know what changed?
-          </h2>
-        </div>
-        <p className="max-w-xl text-lg leading-8 text-slate-300 lg:justify-self-end">
-          When stock runs short, buyers need a revised quantity and warehouse staff need clear packing instructions.
-        </p>
-      </div>
-
-      <div className="mt-14 grid gap-5 lg:grid-cols-3">
-        {audiences.map((audience) => (
-          <article key={audience.title} className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.055] p-7 backdrop-blur sm:p-8">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
-              <audience.icon className="h-5 w-5" />
+      <p className="section-kicker text-orange-300">Wholesale challenges</p>
+      <h2 className="mt-5 text-4xl font-bold tracking-tight">Where does your business lose time or money?</h2>
+      <p className="mt-4 text-slate-300">Choose a problem to see a practical first step with MPANGO.</p>
+      <div className="mt-9 divide-y divide-white/20">
+        {challenges.map(([title, problem, action], i) => (
+          <details key={title} open={i === 0} className="group py-5">
+            <summary className="flex cursor-pointer items-center gap-4 text-xl font-bold">
+              <span className="text-sm text-orange-300">0{i+1}</span>{title}
+              <span aria-hidden="true" className="ml-auto text-orange-300 group-open:rotate-45">+</span>
+            </summary>
+            <div className="mt-5 grid gap-4 leading-7 sm:grid-cols-2 sm:gap-12">
+              <p className="text-slate-300">{problem}</p>
+              <p><strong className="block text-orange-300">What to try</strong>{action}</p>
             </div>
-            <h3 className="mt-7 text-xl font-extrabold tracking-tight">{audience.title}</h3>
-            <p className="mt-4 text-sm font-bold leading-6 text-orange-200">“{audience.question}”</p>
-            <p className="mt-4 leading-7 text-slate-400">{audience.description}</p>
-            <ul className="mt-7 grid gap-3 border-t border-white/10 pt-6">
-              {audience.needs.map((need) => (
-                <li key={need} className="flex items-center gap-3 text-sm text-slate-300">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
-                    <Check className="h-3 w-3" />
-                  </span>
-                  {need}
-                </li>
-              ))}
-            </ul>
-          </article>
+          </details>
         ))}
       </div>
-
-      <div className="mt-10 rounded-3xl border border-white/10 bg-gradient-to-r from-primary/15 via-white/[0.04] to-transparent px-7 py-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-9">
-        <p className="text-lg font-extrabold">One agreed quantity for everyone.</p>
-        <p className="mt-3 text-sm leading-6 text-slate-400 sm:mt-0 sm:max-w-md sm:text-right">
-          MPANGO is designed around one shared order record with context that stays connected.
-        </p>
-      </div>
+      <a href="#workflow" className="mt-8 inline-block font-bold text-orange-300 underline">Start with one shop →</a>
     </div>
   </section>
 );

@@ -2,12 +2,12 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    question: 'What is MPANGO?',
-    answer: 'MPANGO is a wholesale operations product being built to keep ordering, payment status, fulfilment progress and customer context connected in one practical workspace.',
+    question: 'Can MPANGO prevent a rep from diverting an order?',
+    answer: 'A private message stays invisible until someone records it. Ask shops to order directly through the business and have warehouse staff check each release against a confirmed order. The demo shows that process. It cannot guarantee that every sale is recorded.',
   },
   {
-    question: 'Who is it designed for?',
-    answer: 'The intended users are wholesalers, distributors, retailer networks and the sales or operations teams responsible for moving orders from request to delivery.',
+    question: 'Can my customers keep using WhatsApp?',
+    answer: 'In the example, your team enters phone, SMS or WhatsApp requests manually. The demo does not read private messages or import chats.',
   },
   {
     question: 'Is MPANGO available today?',
@@ -32,7 +32,7 @@ export const FaqSection = () => (
     <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20 lg:px-8">
       <div className="lg:sticky lg:top-28 lg:self-start">
         <p className="section-kicker">Common questions</p>
-        <h2 className="section-title mt-5">Pilot access and availability</h2>
+        <h2 className="section-title mt-5">Using MPANGO in your business</h2>
         <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">
           The sample order uses fictional data. Exploring it won’t place an order or transfer money.
         </p>

@@ -4,26 +4,26 @@ const steps = [
   {
     icon: Store,
     number: '01',
-    title: 'Prepare the order',
-    description: 'A retailer requests 12 cartons of cooking oil for Friday.',
+    title: 'Choose one shop',
+    description: 'Pick a regular buyer. Save the shop name, phone number and usual payment terms.',
   },
   {
     icon: ShoppingCart,
     number: '02',
-    title: 'Review and confirm',
-    description: 'Sales finds 10 in stock. The buyer accepts 10 and agrees to pay on delivery.',
+    title: 'Log the next order',
+    description: 'Enter the items and quantities from the call or message. Confirm them with the buyer.',
   },
   {
     icon: PackageCheck,
     number: '03',
-    title: 'Pack and dispatch',
-    description: 'The warehouse sends 10 cartons and marks the order as dispatched. Payment is still due.',
+    title: 'Check before release',
+    description: 'Ask warehouse staff to match the goods to the confirmed order. Investigate any missing record before dispatch.',
   },
   {
     icon: BarChart3,
     number: '04',
-    title: 'Confirm receipt',
-    description: 'The buyer counts 10 cartons and pays on delivery. Sales records the payment.',
+    title: 'Reconcile at closing',
+    description: 'Match payments to dispatched orders. Assign someone to follow up on each unpaid balance.',
   },
 ];
 
@@ -32,9 +32,9 @@ export const WorkflowSection = () => (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl text-center">
         <p className="section-kicker">How it works</p>
-        <h2 className="section-title mt-5">From 12 requested to 10 delivered</h2>
+        <h2 className="section-title mt-5">Start with one shop and one order</h2>
         <p className="mt-6 text-lg leading-8 text-slate-600">
-          Follow the cooking oil order through a stock shortage.
+          When pilot access opens, try this with a regular customer. At closing time, check whether a colleague can trace the sale without calling the rep.
         </p>
       </div>
 
