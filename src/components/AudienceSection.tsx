@@ -15,7 +15,7 @@ export const AudienceSection = () => (
       <p className="mt-4 text-slate-300">Choose a problem to see a practical first step with MPANGO.</p>
       <div className="mt-9 divide-y divide-white/20">
         {challenges.map(([title, problem, action], i) => (
-          <details key={title} open={i === 0} className="group py-5">
+          <details id={`issue-${i}`} key={title} open={i === 0} className="group scroll-mt-24 py-5">
             <summary className="flex cursor-pointer items-center gap-4 text-xl font-bold">
               <span className="text-sm text-orange-300">0{i+1}</span>{title}
               <span aria-hidden="true" className="ml-auto text-orange-300 group-open:rotate-45">+</span>

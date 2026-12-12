@@ -5,7 +5,7 @@ const footerLinks = [
   { label: "Challenges", href: '#audience' },
   { label: 'First steps', href: '#workflow' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'MVP status', href: '#mvp-status' },
+  { label: 'Time calculator', href: '#calculator' },
 ];
 
 export const Footer = () => {
@@ -25,7 +25,7 @@ export const Footer = () => {
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-orange-300">
               <span className="h-2 w-2 rounded-full bg-orange-400" />
-              MVP in development
+              East African wholesale
             </div>
           </div>
 
@@ -39,9 +39,9 @@ export const Footer = () => {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <p>© {year} MPANGO. Product preview.</p>
-          <p>Official company and legal details will be published before launch.</p>
+          <p></p>
         </div>
       </div>
     </footer>

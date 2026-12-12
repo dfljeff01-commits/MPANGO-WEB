@@ -1,73 +1,48 @@
-import { ArrowRight, CheckCircle2, Clock3 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react';
 
-const currentFocus = [
-  'Company order records',
-  'Customer and product records',
-  'Clear ownership and shared status',
+const inputs = [
+  { label: 'Orders per day', max: 500, initial: 50 },
+  { label: 'Minutes spent copying each order', max: 30, initial: 3 },
+  { label: 'Working days per month', max: 31, initial: 26 },
 ];
 
-const publishedAtLaunch = [
-  'Pilot and onboarding availability',
-  'Official contact and support channels',
-  'Privacy, terms and market coverage',
-];
-
-export const LaunchSection = () => (
-  <section id="mvp-status" className="section-shell bg-[#f8f7f4]">
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_30px_90px_-50px_rgba(15,23,42,0.35)]">
-        <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="p-7 sm:p-10 lg:p-14">
-            <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-orange-700">
-              <Clock3 className="h-4 w-4" />
-              Product status
-            </div>
-            <h2 className="mt-7 max-w-2xl text-4xl font-extrabold leading-tight tracking-[-0.035em] text-slate-950 sm:text-5xl">
-              MPANGO is in development.
-            </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              Our first priority is helping wholesalers trace a sale from a shop’s request to dispatch and payment, even when the sales rep changes. Pilot dates are still to be confirmed.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-[52px] rounded-full px-7 font-bold">
-                <a href="#workflow">
-                  See the workflow
-                  <ArrowRight className="h-5 w-5" />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="h-[52px] rounded-full border-slate-300 px-7 font-bold">
-                <a href="#faq">Read common questions</a>
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid gap-px bg-slate-200 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="bg-slate-950 p-7 text-white sm:p-9 lg:p-10">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-300">Current focus</p>
-              <ul className="mt-6 space-y-4">
-                {currentFocus.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-200">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-orange-50 p-7 sm:p-9 lg:p-10">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-700">Details to come</p>
-              <ul className="mt-6 space-y-4">
-                {publishedAtLaunch.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-6 text-orange-950/75">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+export const LaunchSection = () => {
+  const [values, setValues] = useState(inputs.map(field => field.initial));
+  const hours = values.reduce((total, value) => total * value, 1) / 60;
+  return (
+    <section id="calculator" className="scroll-mt-20 bg-orange-100 py-16 sm:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-900">Your workload calculator</p>
+          <h2 className="section-title mt-4">How much time goes into copying orders?</h2>
+          <p className="mt-5 leading-7">Think about the time spent moving details from a message to a notebook, then to a packing list. Adjust the example to match your day.</p>
+          <div className="mt-8 grid gap-4">
+            {inputs.map(({ label, max }, i) => (
+              <label key={label} className="font-semibold">
+                <span className="flex justify-between gap-3">{label}<b>{values[i]}</b></span>
+                <input className="h-8 w-full cursor-pointer accent-orange-700" type="range" min={0} max={max} value={values[i]}
+                  onChange={event => setValues(values.map((v, j) => i === j ? Number(event.target.value) : v))} />
+              </label>
+            ))}
           </div>
         </div>
+        <div className="rounded-3xl bg-slate-950 p-7 text-white sm:p-12">
+          <output className="block">
+            <strong className="block text-6xl tracking-tight text-orange-300 sm:text-7xl">{Number(hours.toFixed(2))} hrs</strong>
+            <span className="mt-2 block text-xl">of manual work per month</span>
+            <span className="mt-6 flex flex-wrap gap-1" aria-hidden="true">
+              {Array.from({ length: 24 }, (_, i) => (
+                <span key={i} className="h-6 flex-1 bg-slate-700">
+                  <span className="block h-full bg-orange-400" style={{ width: Math.min(100, Math.max(0, (hours / 8 - i) * 100)) + '%' }} />
+                </span>
+              ))}
+            </span>
+            <span className="mt-2 block text-sm text-slate-300">{(hours / 8).toFixed(1)} eight-hour shifts · Chart shows the first 24</span>
+          </output>
+          <p className="mt-6 border-t border-white/20 pt-6 leading-7">This estimates current effort. To measure potential savings, time one order with your usual process and again using a single record for sales and packing.</p>
+          <a className="mt-6 inline-block font-bold text-orange-300 underline" href="#example">Try the order demo →</a>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};

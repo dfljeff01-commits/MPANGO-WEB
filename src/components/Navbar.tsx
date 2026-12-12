@@ -7,7 +7,7 @@ const navigation = [
   { label: "Challenges", href: '#audience' },
   { label: 'First steps', href: '#workflow' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'MVP status', href: '#mvp-status' },
+  { label: 'Time calculator', href: '#calculator' },
 ];
 
 export const Navbar = () => {

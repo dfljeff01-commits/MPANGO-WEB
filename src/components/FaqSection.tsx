@@ -10,20 +10,12 @@ const faqs = [
     answer: 'In the example, your team enters phone, SMS or WhatsApp requests manually. The demo does not read private messages or import chats.',
   },
   {
-    question: 'Is MPANGO available today?',
-    answer: 'Not yet. The MVP is in active development. Pilot availability, onboarding requirements and official access channels will be published when they are confirmed.',
+    question: 'How do I check cash collected on delivery?',
+    answer: 'Compare the amount due on each dispatched order with the amount handed in. Keep partial payments open for the remaining balance. The example only records payments and does not move money.',
   },
   {
-    question: 'Does MPANGO process payments or provide delivery?',
-    answer: 'The intended workflow keeps payment and fulfilment status attached to the order. Direct payment processing, logistics services or external integrations will only be listed after they have been validated for the relevant market.',
-  },
-  {
-    question: 'Which countries will MPANGO support?',
-    answer: 'MPANGO is being designed with East African wholesale operations in mind. Initial country coverage and market-specific capabilities will be announced as part of the MVP rollout.',
-  },
-  {
-    question: 'How can I request early access?',
-    answer: 'Pilot registration is not open yet. Check this page for participating countries and sign-up instructions.',
+    question: 'What happens when a sales rep leaves?',
+    answer: 'Start with the shops assigned to that rep. Check each contact, last order and unpaid balance, then assign the next follow-up to a colleague.',
   },
 ];
 

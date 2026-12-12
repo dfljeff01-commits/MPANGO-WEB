@@ -34,7 +34,7 @@ export const WorkflowSection = () => (
         <p className="section-kicker">How it works</p>
         <h2 className="section-title mt-5">Start with one shop and one order</h2>
         <p className="mt-6 text-lg leading-8 text-slate-600">
-          When pilot access opens, try this with a regular customer. At closing time, check whether a colleague can trace the sale without calling the rep.
+          Try this with a regular customer. At closing time, check whether a colleague can trace the sale without calling the rep.
         </p>
       </div>
 
