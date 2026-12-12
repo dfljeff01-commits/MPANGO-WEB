@@ -4,15 +4,15 @@ import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, D
 
 const topics = [
   { label: 'Rep handover', match: /\b(rep|reps|quit|handover|missing|lost|leaves)\b/i,
-    answer: 'Keep the shop contact, last order and open balance together. Ask the next rep to confirm the next delivery with the shop.', target: 'example', link: 'Try the handover demo' },
+    answer: 'Keep the shop contact, last order and open balance together. Ask the next rep to confirm the next delivery with the shop.', target: 'trial', link: 'Request a free trial' },
   { label: 'Unpaid orders', match: /cash|credit|debt|unpaid|paid|owes?|payment|balance|invoice|collection/i,
-    answer: 'Match each collection to its order number. For partial payments, record the amount received and assign someone to follow up on the balance. I cannot access real accounts.', target: 'workflow', link: 'See closing checks' },
+    answer: 'Match each collection to its order number. For partial payments, record the amount received and assign someone to follow up on the balance. I cannot access real accounts.', target: 'trial', link: 'Request a free trial' },
   { label: 'Split packs', match: /split|carton|bottle|stock|pack size/i,
-    answer: 'Start with 10 cartons of 12 bottles. Sell two cartons and five bottles. You have seven sealed cartons and seven loose bottles left.', target: 'stock', link: 'Try the stock example' },
+    answer: 'Start with 10 cartons of 12 bottles. Sell two cartons and five bottles. You have seven sealed cartons and seven loose bottles left.', target: 'trial', link: 'Request a free trial' },
   { label: 'Dispatch', match: /dispatch|warehouse|packing|delivery/i,
-    answer: 'Check the shop and packed quantity against the confirmed order. If the record is missing, check with the office before releasing goods.', target: 'workflow', link: 'See order checks' },
+    answer: 'Check the shop and packed quantity against the confirmed order. If the record is missing, check with the office before releasing goods.', target: 'trial', link: 'Request a free trial' },
   { label: 'Workload', match: /copy|manual|hours?|minutes?|time|workload/i,
-    answer: 'Multiply orders per day by minutes spent copying each order and days worked. Divide by 60 for monthly hours.', target: 'calculator', link: 'Calculate your workload' },
+    answer: 'Multiply orders per day by minutes spent copying each order and days worked. Divide by 60 for monthly hours.', target: 'trial', link: 'Request a free trial' },
 ];
 const local = [
   ['Makabidhiano', 'Hifadhi mawasiliano ya duka, oda ya mwisho na salio. Mwombe mwakilishi mpya athibitishe tarehe ya kupeleka bidhaa.', /mwakilishi|muuzaji/],
@@ -22,7 +22,7 @@ const local = [
   ['Muda', 'Zidisha oda za kila siku kwa dakika za kunakili kila oda na siku za kazi. Gawa kwa 60 kupata saa.', /muda|saa/],
 ] as const;
 
-const unknown = { answer: 'I don’t have a verified answer for that. Choose a topic below or check the FAQ.', target: 'faq', link: 'Read the FAQ' };
+const unknown = { answer: 'I don’t have a verified answer for that. Choose a topic below or request a trial.', target: 'trial', link: 'Request a free trial' };
 
 export function Support() {
   const [sw, setSw] = useState(false);
@@ -43,7 +43,8 @@ export function Support() {
   async function ask(question: string) {
     if (!question || busy) return;
     setDraft('');
-    const restricted = /integrat|sync|import|messaging|pricing|price|cost|m-?pesa|integrat|register|contact us|refund|bei|jisajili/i.test(question);
+    const trial = /trial|free|register|sign up|jaribio|jisajili/i.test(question);
+    const restricted = trial || /integrat|sync|import|messaging|pricing|price|cost|m-?pesa|integrat|register|contact us|refund|bei|jisajili/i.test(question);
     const index = restricted ? -1 : topics.findIndex((topic, i) =>
       topic.match.test(question) || question === local[i][0] || local[i][2].test(question.toLowerCase()));
     const channel = follow && !restricted && /phone|call|simu|direct|moja kwa moja/i.test(question);
@@ -56,6 +57,7 @@ export function Support() {
         : (sw ? 'Mwombe mwakilishi aandike oda kabla ya kutoa bidhaa. Duka lithibitishe nambari ya oda na ofisi.' : 'Ask the rep to log the order before stock leaves. Have the shop confirm the reference with your office so another rep can follow up.');
     } else if (index === 0) answer += ' ' + prompt;
     let guided = true;
+    if (trial) answer = sw ? 'Jaribu bila malipo kwa mwezi 1 hadi 3. Jaza fomu ili kuthibitisha tarehe na muda.' : 'Request 1–3 months free. Leave your name and phone number or email in the form. Our team will confirm your dates.';
     if (ai && !restricted) {
       setBusy(true);
       try {
@@ -74,7 +76,7 @@ export function Support() {
       } finally { setBusy(false); }
     }
     setFollow(guided && index === 0 && !channel);
-    const reply = { ...(topic ?? unknown), answer, ...(sw && { link: 'Fungua ukurasa (Kiingereza)' }) };
+    const reply = { ...(topic ?? unknown), answer, ...(sw && { link: 'Omba jaribio bila malipo' }) };
     setHistory(previous => [...previous.slice(-19), { question, reply }]);
   }
 

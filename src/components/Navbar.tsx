@@ -1,94 +1,10 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-
-const navigation = [
-  { label: 'Overview', href: '#platform' },
-  { label: "Challenges", href: '#audience' },
-  { label: 'First steps', href: '#workflow' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Time calculator', href: '#calculator' },
-];
-
-export const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
-    };
-
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, []);
-
+export function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
-        <a href="#home" className="group flex items-center gap-3" aria-label="MPANGO home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-lg font-black text-white ">
-            M
-          </span>
-          <span className="leading-none">
-            <span className="block text-lg font-extrabold tracking-tight text-slate-950">MPANGO</span>
-          </span>
-        </a>
-
-        <div className="hidden items-center gap-8 lg:flex">
-          {navigation.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-semibold text-slate-600 transition-colors hover:text-slate-950"
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="hidden lg:block">
-          <Button asChild className="rounded-full px-5 shadow-sm">
-            <a href="#example">
-              Try the demo
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </Button>
-        </div>
-
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 lg:hidden"
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsOpen((open) => !open)}
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a href="#home" className="flex items-center gap-2 font-bold"><span className="rounded-xl bg-orange-600 px-3 py-2 text-white">M</span>MPANGO</a>
+        <a href="#trial" className="rounded-full bg-zinc-950 px-5 py-2 text-sm font-semibold text-white">Free trial</a>
       </nav>
-
-      {isOpen && (
-        <div id="mobile-navigation" className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 shadow-xl lg:hidden">
-          <div className="mx-auto grid max-w-7xl gap-1">
-            {navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950"
-              >
-                {item.label}
-              </a>
-            ))}
-            <Button asChild className="mt-3 rounded-full">
-              <a href="#example" onClick={() => setIsOpen(false)}>
-                Try the demo
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </Button>
-          </div>
-        </div>
-      )}
     </header>
   );
-};
+}
