@@ -1,26 +1,25 @@
-.story .timer {
-  transform-origin: left;
-  animation: story-clock 13s linear forwards;
+.warehouse-hero {
+  background: linear-gradient(90deg, #042722f7, #042722ad), url('/wholesale.webp') center 28% / cover #042722;
 }
-.story .reveal {
-  animation: story-show .55s ease-out backwards;
+
+@media (min-width: 900px) {
+  .warehouse-hero {
+    background: linear-gradient(90deg, #052d29 30%, rgba(5,45,41,.93) 43%, rgba(5,45,41,.35) 71%, rgba(5,45,41,.25)),
+      url('/wholesale.webp') right 24% / 62% auto no-repeat #052d29;
+  }
 }
-.story[data-running="false"] .timer,
-.story[data-running="false"] .reveal {
-  animation-play-state: paused;
+
+.tour-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
-.story[data-manual="true"] .reveal {
-  animation: none;
-}
-@keyframes story-clock {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes story-show {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .story .reveal { animation: none; }
-  .story .timer { animation-timing-function: steps(1); }
+.tour-track::-webkit-scrollbar { display: none; }
+.tour-track > article {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }

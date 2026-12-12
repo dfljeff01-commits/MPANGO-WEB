@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Pause, Play } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import './story.css';
 
 const scenes = [
@@ -16,59 +16,65 @@ const scenes = [
 ] as const;
 
 export function StoryTour() {
-  const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [label, question, answer, title, ...rows] = scenes[index];
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= 0.45), { threshold: [0, 0.45] });
-    observer.observe(root.current!);
-    return () => observer.disconnect();
-  }, []);
+
   function go(position: number) {
-    setPaused(true);
-    setIndex((position + scenes.length) % scenes.length);
+    const el = track.current;
+    const next = Math.min(scenes.length - 1, Math.max(0, position));
+    setIndex(next);
+    if (el) el.scrollLeft = el.clientWidth * next;
   }
+
   return (
-    <section ref={root} id="benefits" aria-label="Wholesale scenarios" className="bg-[#073732] text-white">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-10 lg:py-20">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+    <section id="benefits" aria-label="Wholesale scenarios" className="bg-white text-[#073732]">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-10 lg:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <select aria-label="Choose a challenge" value={index} onChange={e => go(Number(e.target.value))}
-            className="rounded-xl border border-white/30 bg-[#073732] p-3 text-sm">
+            className="rounded-xl border border-teal-900/20 bg-white p-2 text-sm">
             {scenes.map(([name], i) => <option key={name} value={i}>{i+1}. {name}</option>)}
           </select>
           <div className="flex items-center gap-1">
-            <button className="p-3" aria-label="Previous challenge" onClick={() => go(index-1)}><ArrowLeft size={19}/></button>
-            <button className="rounded-full bg-white p-3 text-teal-950" aria-label={paused ? 'Play tour' : 'Pause tour'} onClick={() => setPaused(!paused)}>{paused ? <Play size={18}/> : <Pause size={18}/>}</button>
-            <button className="p-3" aria-label="Next challenge" onClick={() => go(index+1)}><ArrowRight size={19}/></button>
+            <button className="rounded-full border p-3 disabled:opacity-30" disabled={!index} aria-label="Previous challenge" onClick={() => go(index-1)}><ArrowLeft size={18}/></button>
+            <button className="rounded-full bg-teal-950 p-3 text-white disabled:opacity-30" disabled={index===scenes.length-1} aria-label="Next challenge" onClick={() => go(index+1)}><ArrowRight size={18}/></button>
           </div>
         </div>
-        <div key={index} className="story" data-running={visible && !paused} data-manual={paused}>
-          <div className="my-7 flex gap-1" aria-hidden="true">
-            {scenes.map(([name],i) => <div key={name} className="h-1 flex-1 bg-white/20">
-              {i <= index && <div className={i === index ? 'timer h-full bg-orange-300' : 'h-full bg-orange-300'}
-                onAnimationEnd={() => setIndex((index+1)%scenes.length)} />}
-            </div>)}
-          </div>
-          <div className="grid items-center gap-6 lg:min-h-[360px] lg:grid-cols-2 lg:gap-20" aria-live={paused ? 'polite' : 'off'}>
-            <div>
-              <p className="text-sm font-semibold text-orange-300">Inside MPANGO · {index+1} / 10</p>
-              <h2 className="reveal mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{question}</h2>
-              <p className="reveal mt-5 text-lg leading-7 text-teal-50" style={{animationDelay:'2s'}}>{answer}</p>
-            </div>
-            <article className="rounded-3xl bg-white p-5 text-[#093b36] sm:p-9">
-              <p className="text-sm text-zinc-600">{label} · Sample data</p>
-              <h3 className="my-5 text-2xl font-semibold">{title}</h3>
-              <dl>{rows.map((row,i) => {
-                const [key,value] = row.split('|');
-                return <div key={row} style={{animationDelay: [0.5,1.2,3.2][i]+'s'}}
-                  className={'reveal flex flex-wrap justify-between gap-2 py-4 ' + (i===2 ? 'rounded-xl bg-orange-50 px-3 text-orange-900' : 'border-t')}>
-                  <dt className="flex items-center gap-2">{i===2 && <CheckCircle2 size={18}/>}{key}</dt><dd className="font-semibold">{value}</dd>
-                </div>;
-              })}</dl>
+        <div className="my-5 flex gap-1" aria-hidden="true">
+          {scenes.map(([name],i) => <span key={name} className={'h-1 flex-1 rounded-full ' + (i===index ? 'bg-orange-600' : 'bg-zinc-200')} />)}
+        </div>
+        <div ref={track} className="tour-track" tabIndex={0} aria-label="Swipe or use left and right arrow keys" role="group"
+          onScroll={e => setIndex(Math.max(0, Math.min(scenes.length-1, Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))))}
+          onKeyDown={e => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              go(index + (e.key === 'ArrowRight' ? 1 : -1));
+            }
+          }}>
+          {scenes.map(([label,question,answer,title,...rows],j) => (
+            <article key={label} aria-hidden={index !== j} className="grid content-start items-center gap-6 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <p className="font-semibold text-orange-800">Inside MPANGO · {j+1} / {scenes.length}</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">{question}</h2>
+                <p className="mt-4 text-lg leading-7 text-zinc-600">{answer}</p>
+              </div>
+              <div className="rounded-3xl bg-[#073732] p-5 text-white sm:p-9">
+                <p className="text-sm text-teal-100">{label} · Sample data</p>
+                <h3 className="my-4 text-2xl font-semibold">{title}</h3>
+                <dl>{rows.map((row,i) => {
+                  const [key,value] = row.split('|');
+                  return <div key={row} className={'flex flex-wrap justify-between gap-2 py-3 ' + (i===2 ? 'rounded-xl bg-orange-100 px-3 text-orange-950' : 'border-t border-white/20')}>
+                    <dt className="flex items-center gap-2">{i===2 && <CheckCircle2 size={18}/>}{key}</dt><dd className="font-semibold">{value}</dd>
+                  </div>;
+                })}</dl>
+              </div>
             </article>
-          </div>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap justify-between gap-3 text-sm font-semibold">
+          <span className="text-zinc-500">← Swipe to explore →</span>
+          {index < scenes.length-1
+            ? <button onClick={() => go(index+1)}>Next · {scenes[index+1][0]} →</button>
+            : <a href="#trial">Try MPANGO for free ↓</a>}
         </div>
       </div>
     </section>

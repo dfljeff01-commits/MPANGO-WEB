@@ -1,5 +1,5 @@
 import { StoryTour } from '@/components/StoryTour';
-import { ArrowRight, Wallet } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Trial } from '@/components/Trial';
 import { Support } from '@/components/Support';
@@ -9,20 +9,12 @@ export default function Index() {
     <div className="bg-[#fcfaf5] text-[#0a3431]">
       <Navbar />
       <main id="home">
-        <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-28 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-36">
-          <div>
+        <section className="warehouse-hero text-white">
+          <div className="mx-auto max-w-7xl px-5 pb-16 pt-32 sm:px-10 lg:py-36 lg:pt-44">
             <p className="mb-6 flex items-center gap-3 text-sm font-semibold"><span className="h-0.5 w-9 bg-orange-600" />Wholesale software for East Africa</p>
-            <h1 className="text-[clamp(2.8rem,5.4vw,5rem)] font-semibold leading-[1.03] tracking-[-0.055em]">Another order.<br />Has the last one <span className="text-[#be480f]">been paid?</span></h1>
-            <p className="mt-7 max-w-lg text-xl leading-8 text-[#415b57]">MPANGO brings your customers, orders, stock and payments together. Give a shop an answer without chasing your rep or digging through notebooks.</p>
-            <a href="#benefits" className="mt-8 inline-flex items-center gap-4 rounded-full bg-[#093b36] px-6 py-4 font-semibold text-white hover:bg-teal-800">Explore 10 wholesale challenges <ArrowRight size={18}/></a>
-          </div>
-          <div className="relative">
-            <img src="/wholesale.webp" width="1254" height="1254" alt="A wholesaler checking an order among cartons of cooking oil" className="w-full rounded-[2rem] rounded-tr-[6rem]" />
-            <a href="#benefits" className="absolute -bottom-6 left-3 flex items-center gap-4 rounded-2xl bg-white p-4 shadow-xl sm:-left-6 sm:p-5">
-              <Wallet className="rounded-xl bg-orange-100 p-3 text-orange-800" size={48}/>
-              <span><span className="block text-xs text-zinc-600">Sample · Hilltop Stores</span><strong className="text-lg">KES 4,000 due</strong></span>
-              <ArrowRight size={18}/>
-            </a>
+            <h1 className="max-w-[680px] text-[clamp(2.8rem,5.4vw,5rem)] font-semibold leading-[1.03] tracking-[-0.055em]">Another order.<br />Has the last one <span className="text-orange-300">been paid?</span></h1>
+            <p className="mt-7 max-w-lg text-xl leading-8 text-white/95">MPANGO brings your customers, orders, stock and payments together. Give a shop an answer without chasing your rep or digging through notebooks.</p>
+            <a href="#benefits" className="mt-8 inline-flex items-center gap-4 rounded-full bg-orange-300 px-5 py-4 font-semibold text-teal-950 hover:bg-orange-200">See how it works <ArrowRight size={18}/></a>
           </div>
         </section>
         <StoryTour />
