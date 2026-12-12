@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navigation = [
-  { label: 'Order control', href: '#platform' },
+  { label: 'Overview', href: '#platform' },
   { label: "Challenges", href: '#audience' },
   { label: 'First steps', href: '#workflow' },
   { label: 'FAQ', href: '#faq' },
@@ -24,14 +24,13 @@ export const Navbar = () => {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
-      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
         <a href="#home" className="group flex items-center gap-3" aria-label="MPANGO home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-lg font-black text-white shadow-brand transition-transform group-hover:-rotate-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-lg font-black text-white ">
             M
           </span>
           <span className="leading-none">
             <span className="block text-lg font-extrabold tracking-tight text-slate-950">MPANGO</span>
-            <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Wholesale, connected</span>
           </span>
         </a>
 
@@ -49,8 +48,8 @@ export const Navbar = () => {
 
         <div className="hidden lg:block">
           <Button asChild className="rounded-full px-5 shadow-sm">
-            <a href="#workflow">
-              See how it works
+            <a href="#example">
+              Try the demo
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </Button>
@@ -82,8 +81,8 @@ export const Navbar = () => {
               </a>
             ))}
             <Button asChild className="mt-3 rounded-full">
-              <a href="#workflow" onClick={() => setIsOpen(false)}>
-                See how it works
+              <a href="#example" onClick={() => setIsOpen(false)}>
+                Try the demo
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </Button>

@@ -10,7 +10,7 @@ const topics = [
   { label: 'WhatsApp', match: /whatsapp|sms|message/i,
     answer: 'Enter the request manually and confirm changes with the buyer before packing. The demo does not import private chats.', target: 'example', link: 'Follow a sample order' },
   { label: 'Dispatch', match: /dispatch|warehouse|packing|delivery/i,
-    answer: 'Check the shop and packed quantity against the confirmed order. If the record is missing, check with the office before releasing goods.', target: 'platform', link: 'See order checks' },
+    answer: 'Check the shop and packed quantity against the confirmed order. If the record is missing, check with the office before releasing goods.', target: 'workflow', link: 'See order checks' },
   { label: 'Workload', match: /copy|manual|hours?|minutes?|time|workload/i,
     answer: 'Multiply orders per day by minutes spent copying each order and days worked. Divide by 60 for monthly hours.', target: 'calculator', link: 'Calculate your workload' },
 ];
@@ -80,7 +80,7 @@ export function Support() {
 
   return (
     <Dialog>
-      <DialogTrigger aria-label="Ask MPANGO" className="fixed bottom-5 right-4 z-40 flex h-14 items-center gap-2 rounded-full border-2 border-white bg-orange-500 px-4 font-bold text-slate-950 shadow-xl hover:bg-orange-400">
+      <DialogTrigger aria-label="Ask MPANGO" className="fixed bottom-5 right-4 z-40 flex h-14 items-center gap-2 rounded-full border-2 border-white bg-zinc-950 px-4 font-medium text-white shadow-lg hover:bg-zinc-700">
         <MessageCircle /><span className="hidden sm:inline">Ask MPANGO</span>
       </DialogTrigger>
       <DialogContent className="bottom-3 left-auto right-3 top-auto flex h-[min(550px,calc(100dvh-1.5rem))] w-[min(390px,calc(100vw-1.5rem))] translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-3xl bg-white p-0 text-slate-950 sm:rounded-3xl" onOpenAutoFocus={event => {

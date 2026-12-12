@@ -14,9 +14,9 @@ const Index = () => (
     <a href="#main-content" className="skip-link">Skip to content</a>
     <Navbar />
     <main id="main-content">
+      <PlatformSection />
       <HeroSection />
       <CapabilityStrip />
-      <PlatformSection />
       <AudienceSection />
       <WorkflowSection />
       <FaqSection />

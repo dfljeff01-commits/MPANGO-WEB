@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 
 const footerLinks = [
-  { label: 'Order control', href: '#platform' },
+  { label: 'Overview', href: '#platform' },
   { label: "Challenges", href: '#audience' },
   { label: 'First steps', href: '#workflow' },
   { label: 'FAQ', href: '#faq' },
