@@ -57,7 +57,8 @@ export function Support() {
         : (sw ? 'Mwombe mwakilishi aandike oda kabla ya kutoa bidhaa. Duka lithibitishe nambari ya oda na ofisi.' : 'Ask the rep to log the order before stock leaves. Have the shop confirm the reference with your office so another rep can follow up.');
     } else if (index === 0) answer += ' ' + prompt;
     let guided = true;
-    if (trial) answer = sw ? 'Jaribu bila malipo kwa mwezi 1 hadi 3. Jaza fomu ili kuthibitisha tarehe na muda.' : 'Request 1–3 months free. Leave your name and phone number or email in the form. Our team will confirm your dates.';
+    if (/what is mpango|what does mpango|mpango ni nini/i.test(question)) answer = sw ? 'MPANGO ni programu ya kusaidia wauzaji wa jumla kusimamia oda, bidhaa na malipo ya wateja.' : 'MPANGO is software for wholesalers. Record shop orders, check stock and track unpaid balances.';
+    if (trial) answer = sw ? 'Jaza fomu ya majaribio ya bure. Tutawasiliana nawe ili kukusaidia kuanza.' : 'Try MPANGO for free. Leave your name and phone number or email in the form and our team will help you get started.';
     if (ai && !restricted) {
       setBusy(true);
       try {

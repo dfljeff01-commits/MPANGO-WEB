@@ -27,13 +27,13 @@ export function Trial() {
       {state === 'saved' ? (
         <div role="status">
           <h2 className="text-2xl font-semibold">Thanks for your interest!</h2>
-          <p className="mt-3">Your request is saved. Our team will contact you to confirm your trial dates.</p>
+          <p className="mt-3">Your request is saved. Our team will contact you to help you get started.</p>
         </div>
       ) : (
         <form onSubmit={submit} className="grid gap-5">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Free for 1–3 months</h2>
-            <p className="mt-2 text-zinc-600">Leave your details. We’ll contact you to confirm the length and start date of your trial.</p>
+            <h2 className="text-3xl font-semibold tracking-tight">Try MPANGO for free</h2>
+            <p className="mt-2 text-zinc-600">Leave your details. We’ll contact you to help you get started with your first order.</p>
           </div>
           <label className="font-medium">Your name
             <input name="name" required autoComplete="name" maxLength={80} className="mt-2 block w-full rounded-xl border p-3" />
